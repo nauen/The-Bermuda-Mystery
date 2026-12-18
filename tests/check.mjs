@@ -103,7 +103,7 @@ select('Research log'); click('machine');
 const completed = JSON.parse(stored['bermuda-save-v1']);
 assert.equal(completed.flags.finished, true, 'Chapter One must be solvable');
 assert.equal(completed.room, 'lab');
-assert.match(element('#journal').textContent, /11\/11/, 'All journal entries must unlock');
+assert.match(element('#journal').textContent, /11\/18/, 'Chapter One journal entries must unlock');
 assert.match(element('#dialogue').textContent, /END OF CHAPTER ONE/);
 click('machine');
 assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'sublevel', 'Chapter Two lift must open');
