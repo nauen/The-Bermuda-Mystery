@@ -12,6 +12,14 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Verify pointer hover labels for each interactive object.
 - [ ] Leave the archive, return from the dock, and confirm state is preserved.
 
+## Dialogue trees
+- [ ] Talk to Professor Quibble once to receive the hairpin, then again to open four dialogue choices.
+- [ ] Select each professor topic; verify the reply and that choices close.
+- [ ] Talk to Captain Marrow; verify four optional dialogue choices.
+- [ ] Ask for passage before showing the notice; verify he explains the requirement.
+- [ ] Click a different scene object while dialogue choices are visible; verify choices close.
+- [ ] Confirm dialogue choices never remove essential inventory items or block the puzzle path.
+
 ## Puzzle completion
 - [ ] Talk to Professor Quibble; acquire Bent hairpin.
 - [ ] Use Bent hairpin on drawer; acquire Brass compass.
