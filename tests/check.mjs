@@ -11,10 +11,10 @@ new Script(script, { filename: 'index.html' });
 for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'choices', 'motion', 'audio', 'save', 'reset', 'hint']) {
   assert.match(html, new RegExp('id="'+id+'"'), 'Missing UI element: '+id);
 }
-for (const room of ['office', 'dock', 'island', 'lab']) {
+for (const room of ['office', 'dock', 'island', 'lab', 'sublevel', 'observatory']) {
   assert.match(script, new RegExp('\\b'+room+':\\{'), 'Missing scene: '+room);
 }
-for (const object of ['professor', 'drawer', 'radio', 'captain', 'boat', 'generator', 'station', 'locker', 'terminal', 'machine']) {
+for (const object of ['professor', 'drawer', 'radio', 'captain', 'boat', 'generator', 'station', 'locker', 'terminal', 'machine', 'scientist', 'recorder', 'cabinet', 'bulkhead', 'telescope', 'console']) {
   assert.ok(script.includes("case '"+object+"'"), 'Missing interaction: '+object);
 }
 assert.match(script, /function renderHotspots\(/, 'Keyboard scene controls required');
@@ -105,4 +105,23 @@ assert.equal(completed.flags.finished, true, 'Chapter One must be solvable');
 assert.equal(completed.room, 'lab');
 assert.match(element('#journal').textContent, /11\/11/, 'All journal entries must unlock');
 assert.match(element('#dialogue').textContent, /END OF CHAPTER ONE/);
+click('machine');
+assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'sublevel', 'Chapter Two lift must open');
+click('scientist');
+assert.equal(element('#choices').children.length, 4, 'Dr Vale should have dialogue choices');
+element('#choices').children[0].onclick();
+assert.match(element('#dialogue').textContent, /1963/);
+click('recorder');
+click('bulkhead');
+assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'sublevel', 'Observatory must be locked');
+select('Research log');click('cabinet');
+select('Memory cylinder');click('bulkhead');click('bulkhead');
+assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'observatory');
+select('Memory cylinder');click('telescope');
+select('Brass compass');click('console');
+const chapterTwo = JSON.parse(stored['bermuda-save-v1']);
+assert.equal(chapterTwo.flags.restored,true,'Chapter Two must be solvable');
+assert.match(element('#journal').textContent,/18\/18/);
+assert.match(element('#dialogue').textContent,/END OF CHAPTER TWO/);
+console.log('PASS: Chapter Two dialogue, gating, telescope and chronology restoration');
 console.log('PASS: end-to-end puzzle simulation, gating, saves, and complete evidence journal');
