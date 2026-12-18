@@ -6,13 +6,13 @@ An original point-and-click mystery adventure about a student, a missing researc
 
 Open `index.html` in a modern browser. No build process or external dependencies.
 
-Click scene objects to interact. Choose **Look** to inspect objects, **Use / Talk** to interact, or select an inventory item and click a target. Press **H** for contextual hints. Progress saves locally in the browser.
+Click scene objects to interact. Choose **Look** to inspect objects, **Use / Talk** to interact, or select an inventory item and click a target. Press **H** for contextual hints. Press **M** or click **♫ Sound** to toggle the original synthesized soundtrack and effects. Sound starts only after user interaction, in accordance with browser autoplay restrictions. Progress saves locally in the browser.
 
 ## Chapter One — The Missing Footnote
 
 Explore a university archive, convince a skeptical ferry captain, travel to an uncharted island, and discover the truth behind Research Station K-13.
 
-The prototype includes four interconnected locations, inventory combinations, character dialogue, hints, a chapter-ending puzzle, original procedural pixel graphics, and local saves. It does **not** yet include a complete game, bespoke hand-painted assets, character animation sets, voice acting, or original music.
+The prototype includes four interconnected locations, inventory combinations, character dialogue, hints, a chapter-ending puzzle, original procedural pixel graphics, and local saves. It does **not** yet include a complete game, bespoke hand-painted assets, character animation sets, voice acting, or recorded/produced audio assets. It now includes an original, adaptive four-location Web Audio score and synthesized interaction effects.
 
 ## Development direction
 
@@ -29,6 +29,14 @@ The eventual production target is a full narrative adventure with authored pixel
 7. Open locker for research log.
 8. Use transcript on terminal.
 9. Use log on machine to complete Chapter One.
+
+## Audio implementation
+
+Each room has a distinct minor/ambiguous motif, synthesized using oscillators, low-pass filters, and amplitude envelopes. The soundtrack changes with the current room and requires no audio downloads. Audio is off by default, can be toggled with **M**, and is not included in the saved game state. The browser's audio engine must support Web Audio.
+
+## QA
+
+See [TEST_PLAN.md](TEST_PLAN.md) for a manual regression checklist. Automated browser tests and full end-to-end playtesting have not yet been performed.
 
 ## License
 
