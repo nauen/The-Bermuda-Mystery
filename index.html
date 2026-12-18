@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Bermuda Mystery — The Missing Footnote</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101322;color:#f5e8c9;font:16px Georgia,serif;display:grid;place-items:center;min-height:100vh}main{width:min(100%,1050px);padding:16px}h1{font-size:clamp(25px,4vw,42px);letter-spacing:3px;text-align:center;margin:8px}header p{text-align:center;color:#b5a9a0;margin:5px 0 16px}.frame{position:relative;border:8px ridge #69573f;box-shadow:0 12px 45px #000b;background:#141a29}canvas{width:100%;display:block;image-rendering:pixelated;cursor:crosshair;aspect-ratio:16/9}#caption{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;min-height:43px;background:#0b0c1bcc;color:#ffe9ac;text-align:center;pointer-events:none}#panel{background:#242335;border:2px solid #63583f;padding:12px;min-height:160px}#dialogue{min-height:66px;line-height:1.45}#actions,#inventory{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}button{background:#3a3444;border:1px solid #b39b67;border-radius:3px;color:#ffe9b8;padding:8px 12px;font:inherit;cursor:pointer}button:hover,button:focus{background:#69503f;outline:1px solid #e8ca85}button.selected{background:#796040}small{color:#c6b6a0}footer{margin-top:12px;text-align:center;color:#a89c95;font-size:13px}</style></head>
-<body><main><header><h1>THE BERMUDA MYSTERY</h1><p>Chapter One: The Missing Footnote</p></header><div class="frame"><canvas id="scene" width="640" height="360" aria-label="Interactive pixel art adventure scene"></canvas><div id="caption">Move over objects to investigate. Click to interact.</div></div><section id="panel"><div id="dialogue" aria-live="polite"></div><div id="actions"><button id="look">Look</button><button id="use">Use / Talk</button><button id="hint">Hint</button><button id="save">Save</button><button id="reset">Restart</button></div><div id="inventory" aria-label="Inventory"></div><small>Choose an inventory object, then click a scene object. Keyboard: L = look, U = use, H = hint. Saves are local to this browser.</small></section><footer>Original procedural pixel art and Web Audio ambience. No external assets or dependencies.</footer></main>
+<body><main><header><h1>THE BERMUDA MYSTERY</h1><p>Chapter One: The Missing Footnote</p></header><div class="frame"><canvas id="scene" width="640" height="360" aria-label="Interactive pixel art adventure scene"></canvas><div id="caption">Move over objects to investigate. Click to interact.</div></div><section id="panel"><div id="dialogue" aria-live="polite"></div><div id="actions"><button id="look">Look</button><button id="use">Use / Talk</button><button id="hint">Hint</button><button id="audio" aria-pressed="false">♫ Sound: Off</button><button id="save">Save</button><button id="reset">Restart</button></div><div id="inventory" aria-label="Inventory"></div><small>Choose an inventory object, then click a scene object. Keyboard: L = look, U = use, H = hint, M = music. Saves are local to this browser.</small></section><footer>Original procedural pixel art and synthesized adaptive music. No external assets or dependencies.</footer></main>
 <script>
 (()=>{'use strict';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),caption=document.querySelector('#caption'),dialogue=document.querySelector('#dialogue'),inventory=document.querySelector('#inventory');
@@ -16,7 +16,7 @@ lab:{name:'Research Station K-13',objects:[['terminal',343,127,159,128],['locker
 const descriptions={professor:'Professor Quibble is arguing with a filing cabinet. The cabinet appears to be winning.',desk:'A desk containing seventeen rejected theses and one suspiciously clean coffee ring.',drawer:'The drawer is locked. Its label reads: IMPORTANT THINGS, MOSTLY BISCUITS.',radio:'An ancient radio whispers numbers between bursts of static.',door:'The archive exit. Beyond it lies the harbor and a worrying number of seagulls.',notice:'An expedition notice: K-13 disappeared in 1962. Someone has recently crossed out the date.',captain:'Captain Marrow. His beard has its own maritime insurance.',boat:'The ferry is called THE PROBABLY. Its safety record is grammatically ambiguous.',crate:'A shipping crate stamped PROPERTY OF RESEARCH STATION K-13.',sea:'The sea is far too still. Even the waves seem to be listening.',officeDoor:'A path back to the university.',station:'A research station abandoned for decades. Its windows glow when nobody is looking.',antenna:'An antenna bent toward the ground, as though receiving transmissions from below.',beach:'Black sand and a perfectly dry patch of ocean.',boatBack:'The ferry waits with its engine idling nervously.',generator:'A dead generator with a socket shaped like a brass compass.',terminal:'A terminal with a blinking prompt: ENTER THE YEAR THAT NEVER HAPPENED.',locker:'A locker with a very old university crest.',mirror:'Your reflection blinks a second too late.',exit:'The corridor back to the island.',machine:'A device labeled CHRONOLOGICAL ERROR CORRECTOR. Someone scratched out CORRECTOR.'};
 let state={room:'office',mode:'use',selected:null,items:[],flags:{},lines:0};
 const saved=()=>{try{localStorage.setItem('bermuda-save-v1',JSON.stringify(state))}catch(e){}};
-function say(s){dialogue.textContent=s;state.lines++;saved()}
+function say(s){dialogue.textContent=s;state.lines++;saved();soundEvent(s)}
 function has(i){return state.items.includes(i)}
 function give(i){if(!has(i))state.items.push(i);state.selected=null;renderInventory();saved()}
 function renderInventory(){inventory.replaceChildren();let tag=document.createElement('span');tag.textContent='Inventory: ';inventory.append(tag);if(!state.items.length){let s=document.createElement('em');s.textContent='Your pockets contain only academic debt.';inventory.append(s)}state.items.forEach(i=>{let b=document.createElement('button');b.textContent=i;b.className=state.selected===i?'selected':'';b.onclick=()=>{state.selected=state.selected===i?null:i;renderInventory();say(state.selected?'Selected '+i+'. Click an object to use it.':'Put away '+i+'.')};inventory.append(b)})}
@@ -55,10 +55,88 @@ saved()}
 function hint(){let f=state.flags;if(state.room==='office')say(!has('Bent hairpin')?'Talk to Professor Quibble.':!f.drawer?'Try the hairpin on the drawer.':!f.frequency?'Use the brass compass on the radio.':!has('Radio transcript')?'Listen to the radio again.':'Take the notice, then head to the harbor.');else if(state.room==='dock')say(!f.pass?'Show the expedition notice to Captain Marrow.':'Click the ferry to travel.');else if(state.room==='island')say(!f.power?'Use the brass compass on the generator.':'Enter the research station.');else say(!has('Research log')?'Open the locker.':!f.code?'Use the radio transcript on the terminal.':'Use the research log on the machine.')}
 document.querySelector('#look').onclick=()=>mode('look');document.querySelector('#use').onclick=()=>mode('use');function mode(m){state.mode=m;state.selected=null;renderInventory();say(m==='look'?'Look mode: click an object for a description.':'Use mode: click an object to interact.')}
 document.querySelector('#hint').onclick=hint;document.querySelector('#save').onclick=()=>{saved();say('Progress saved to this browser.')};document.querySelector('#reset').onclick=()=>{if(confirm('Restart the adventure and erase this save?')){localStorage.removeItem('bermuda-save-v1');location.reload()}};
+
+// Original generative score: every note and effect is synthesized locally with Web Audio.
+// No microphone, network requests, samples, or external media are used.
+let audioContext=null,audioMaster=null,audioEnabled=false,audioTimer=null,audioStep=0;
+const score={
+office:{root:45,scale:[0,3,7,10,12,15,19],tempo:0.38,wave:'triangle'},
+dock:{root:43,scale:[0,2,5,7,10,12,17],tempo:0.43,wave:'sine'},
+island:{root:40,scale:[0,1,5,7,8,12,13],tempo:0.48,wave:'triangle'},
+lab:{root:38,scale:[0,1,6,7,11,12,18],tempo:0.34,wave:'sine'}
+};
+function frequency(midi){return 440*Math.pow(2,(midi-69)/12)}
+function voice(freq,start,length,volume,wave='sine',filterFreq=1400){
+if(!audioContext||!audioMaster)return;
+const osc=audioContext.createOscillator(),filter=audioContext.createBiquadFilter(),gain=audioContext.createGain();
+osc.type=wave;osc.frequency.setValueAtTime(freq,start);
+filter.type='lowpass';filter.frequency.value=filterFreq;
+gain.gain.setValueAtTime(0.0001,start);
+gain.gain.exponentialRampToValueAtTime(Math.max(volume,0.0002),start+0.035);
+gain.gain.exponentialRampToValueAtTime(0.0001,start+length);
+osc.connect(filter);filter.connect(gain);gain.connect(audioMaster);
+osc.start(start);osc.stop(start+length+0.03);
+}
+function tickMusic(){
+if(!audioEnabled||!audioContext||audioContext.state!=='running')return;
+const cfg=score[state.room],now=audioContext.currentTime+0.02;
+const idx=audioStep%16;
+if(idx%4===0)voice(frequency(cfg.root-12),now,cfg.tempo*3.7,0.105,'sine',360);
+if(idx%2===0){
+const note=cfg.scale[[0,2,4,3,5,1,6,3][Math.floor(idx/2)]];
+voice(frequency(cfg.root+note+12),now,cfg.tempo*1.65,0.042,cfg.wave,820);
+}
+if(state.room==='lab'&&idx===7)voice(frequency(cfg.root+1),now,cfg.tempo*5,0.055,'sawtooth',230);
+if(state.room==='island'&&idx===11)voice(frequency(cfg.root+25),now,cfg.tempo*3,0.022,'sine',1000);
+audioStep++;
+}
+function soundEvent(line){
+if(!audioEnabled||!audioContext||audioContext.state!=='running')return;
+const t=audioContext.currentTime+0.01;
+if(/take|inside|opens|hairpin|write down|fits|selected/i.test(line)){
+voice(659.25,t,0.13,0.075,'sine');voice(987.77,t+0.095,0.25,0.055,'triangle');
+}else if(/radio|terminal|machine|transmission|static|recording/i.test(line)){
+voice(110,t,0.38,0.07,'sawtooth',300);voice(164.81,t+0.12,0.3,0.04,'square',420);
+}else if(/ferry|harbor|island|outside|station|archive/i.test(line)){
+voice(196,t,0.52,0.065,'triangle',520);
+}
+}
+async function toggleAudio(){
+const button=document.querySelector('#audio');
+if(!audioEnabled){
+try{
+const AudioCtor=window.AudioContext||window.webkitAudioContext;
+if(!AudioCtor){say('Web Audio is not supported in this browser.');return}
+if(!audioContext){
+audioContext=new AudioCtor();
+audioMaster=audioContext.createGain();
+audioMaster.gain.value=0.32;
+audioMaster.connect(audioContext.destination);
+}
+await audioContext.resume();
+audioEnabled=true;audioStep=0;
+tickMusic();
+audioTimer=setInterval(tickMusic,score[state.room].tempo*1000);
+button.textContent='♫ Sound: On';button.setAttribute('aria-pressed','true');
+}catch(err){button.textContent='♫ Sound unavailable';button.disabled=true}
+}else{
+audioEnabled=false;clearInterval(audioTimer);audioTimer=null;
+if(audioContext)await audioContext.suspend();
+button.textContent='♫ Sound: Off';button.setAttribute('aria-pressed','false');
+}
+}
+document.querySelector('#audio').addEventListener('click',toggleAudio);
+// Restart the sequencer when a scene changes, so each location has its own theme.
+let musicRoom=state.room;
+function syncMusicRoom(){
+if(musicRoom===state.room)return;
+musicRoom=state.room;audioStep=0;
+if(audioEnabled){clearInterval(audioTimer);tickMusic();audioTimer=setInterval(tickMusic,score[state.room].tempo*1000)}
+}
 const colors={office:['#29283c','#514057','#82604d'],dock:['#21384b','#496479','#a88c69'],island:['#182b36','#3b5350','#85745b'],lab:['#132b35','#254a50','#4d7775']};
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function pixelText(t,x,y,c='#f5dfb0',size=13){ctx.fillStyle=c;ctx.font='bold '+size+'px monospace';ctx.fillText(t,x,y)}
-function draw(){const room=state.room,p=colors[room];rect(0,0,640,360,p[0]);rect(0,0,640,95,p[1]);rect(0,95,640,265,p[2]);for(let y=98;y<360;y+=15){rect(0,y,640,1,'#151c2a22')}let tick=Date.now()/1000;
+function draw(){syncMusicRoom();const room=state.room,p=colors[room];rect(0,0,640,360,p[0]);rect(0,0,640,95,p[1]);rect(0,95,640,265,p[2]);for(let y=98;y<360;y+=15){rect(0,y,640,1,'#151c2a22')}let tick=Date.now()/1000;
 if(room==='office'){rect(0,97,640,8,'#2a2330');for(let x=10;x<630;x+=75){rect(x,30,58,63,'#302c40');for(let j=0;j<7;j++)rect(x+5+j*7,38,5,45,['#a05f55','#d1aa71','#4d7b86'][j%3])}rect(212,188,236,17,'#513829');rect(238,205,20,110,'#3b2b2c');rect(402,205,19,110,'#3b2b2c');rect(278,244,98,45,'#674d3b');rect(288,253,77,4,'#c7a476');rect(441,164,80,40,'#282d38');rect(460,171,34,25,'#b7a16b');rect(562,112,65,198,'#342c38');rect(574,138,39,154,'#554355');rect(602,218,7,7,'#e4b46c');rect(169,107,64,76,'#e6c997');for(let i=0;i<5;i++)rect(177,120+i*10,44,2,'#94795c');person(105,225,'#746a83');}
 if(room==='dock'){rect(0,0,640,165,'#71818a');rect(0,165,640,150,'#476b76');for(let i=0;i<30;i++)rect((i*73+Math.floor(tick*9))%640,192+i%9*13,23,2,'#91a7a5');rect(0,289,640,71,'#5e4d44');for(let x=0;x<640;x+=76)rect(x,289,9,71,'#392f34');rect(325,231,275,68,'#302f3c');rect(358,200,125,35,'#655c56');rect(428,164,11,48,'#292d38');rect(222,248,81,59,'#947354');person(126,235,'#53636a');rect(9,148,49,153,'#383342')}
 if(room==='island'){rect(0,0,640,156,'#536b75');rect(0,155,640,155,'#547176');for(let i=0;i<14;i++){let x=i*55;rect(x,175+(i%3)*15,17,125,'#243f3d');rect(x-21,154+(i%3)*15,60,30,'#2e5348')}rect(0,299,640,61,'#b49a74');rect(350,137,214,155,'#4e585a');rect(364,150,185,126,'#273b43');rect(387,166,43,38,'#a1c4a0');rect(479,166,42,38,'#a1c4a0');rect(437,221,43,69,'#171f30');rect(447,43,8,105,'#b1b2a1');rect(422,56,55,7,'#b1b2a1');rect(247,237,85,63,'#3d4d4e');rect(268,247,33,23,'#9b8b65');rect(0,259,106,43,'#3c4753')}
@@ -68,7 +146,7 @@ if(Math.floor(tick*2)%17===0&&room==='lab')rect(0,0,640,360,'#a4e8d322');
 requestAnimationFrame(draw)}
 function person(x,y,c){rect(x-17,y-49,34,53,c);rect(x-13,y-80,27,32,'#d7aa83');rect(x-15,y-85,30,12,'#42323a');rect(x-9,y-67,4,4,'#242433');rect(x+6,y-67,4,4,'#242433');rect(x-14,y+3,11,35,'#282b3c');rect(x+5,y+3,11,35,'#282b3c')}
 function hit(e){let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*640/r.width,y=(e.clientY-r.top)*360/r.height;return rooms[state.room].objects.slice().reverse().find(o=>x>=o[1]&&x<=o[1]+o[3]&&y>=o[2]&&y<=o[2]+o[4])?.[0]}
-canvas.addEventListener('mousemove',e=>{let id=hit(e);caption.textContent=id?(state.selected?'Use '+state.selected+' with ':'')+id.replace(/([A-Z])/g,' $1'):'Explore '+rooms[state.room].name});canvas.addEventListener('click',e=>{let id=hit(e);if(id)act(id)});window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='l')mode('look');if(e.key.toLowerCase()==='u')mode('use');if(e.key.toLowerCase()==='h')hint()});
+canvas.addEventListener('mousemove',e=>{let id=hit(e);caption.textContent=id?(state.selected?'Use '+state.selected+' with ':'')+id.replace(/([A-Z])/g,' $1'):'Explore '+rooms[state.room].name});canvas.addEventListener('click',e=>{let id=hit(e);if(id)act(id)});window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='l')mode('look');if(e.key.toLowerCase()==='u')mode('use');if(e.key.toLowerCase()==='h')hint();if(e.key.toLowerCase()==='m')toggleAudio()});
 try{let s=JSON.parse(localStorage.getItem('bermuda-save-v1'));if(s&&rooms[s.room]&&Array.isArray(s.items)&&s.flags)state={...state,...s}}catch(e){}
 renderInventory();say(state.lines?'Welcome back. The Triangle remembers you.':'Your dissertation advisor has vanished. His last email reads: “Please find the missing year. Also, bring biscuits.” Talk to the professor and investigate the archive.');draw();
 })();
