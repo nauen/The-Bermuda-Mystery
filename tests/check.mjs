@@ -8,7 +8,7 @@ const plan = readFileSync(new URL('../TEST_PLAN.md', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script, 'The game must have an inline script');
 new Script(script, { filename: 'index.html' });
-for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'audio', 'save', 'reset', 'hint']) {
+for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'choices', 'audio', 'save', 'reset', 'hint']) {
   assert.match(html, new RegExp('id="'+id+'"'), 'Missing UI element: '+id);
 }
 for (const room of ['office', 'dock', 'island', 'lab']) {
@@ -20,6 +20,8 @@ for (const object of ['professor', 'drawer', 'radio', 'captain', 'boat', 'genera
 assert.match(script, /function renderHotspots\(/, 'Keyboard scene controls required');
 assert.match(script, /function toggleAudio\(/, 'Audio control required');
 assert.match(script, /function renderJournal\(/, 'Investigation journal required');
+assert.match(script, /function professorDialogue\(/, 'Professor dialogue tree required');
+assert.match(script, /function captainDialogue\(/, 'Captain dialogue tree required');
 assert.match(script, /function toggleJournal\(/, 'Accessible journal toggle required');
 assert.match(script, /safeItems=previous\.items\.filter/, 'Save inventory validation required');
 assert.match(script, /safeFlags=Object\.fromEntries/, 'Save flag validation required');
@@ -68,11 +70,21 @@ function select(name) {
   button.onclick();
 }
 click('professor');
+click('professor');
+assert.equal(element('#choices').children.length, 4, 'Professor should offer four dialogue options');
+element('#choices').children[1].onclick();
+assert.match(element('#dialogue').textContent, /1963/, 'Professor must explain the missing year');
+click('professor');
+element('#choices').children[3].onclick();
 select('Bent hairpin'); click('drawer');
 select('Brass compass'); click('radio'); click('radio');
 click('notice'); click('door');
 click('boat');
 assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'dock', 'Ferry must be gated');
+click('captain');
+assert.equal(element('#choices').children.length, 4, 'Captain should offer four dialogue options');
+element('#choices').children[2].onclick();
+assert.match(element('#dialogue').textContent, /notice/, 'Captain must explain the ferry requirement');
 select('Expedition notice'); click('captain'); click('boat');
 click('station');
 assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'island', 'Station must be gated');
