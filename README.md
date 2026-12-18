@@ -12,7 +12,7 @@ Click scene objects to interact, or use the keyboard-focusable **Scene objects**
 
 Explore a university archive, convince a skeptical ferry captain, travel to an uncharted island, and discover the truth behind Research Station K-13.
 
-The prototype includes four interconnected locations, inventory combinations, character dialogue, hints, a chapter-ending puzzle, original procedural pixel graphics, and local saves. It does **not** yet include a complete game, bespoke hand-painted assets, character animation sets, voice acting, or recorded/produced audio assets. It now includes an original, adaptive four-location Web Audio score and synthesized interaction effects.
+The prototype includes four interconnected locations, inventory combinations, optional four-choice conversations with Professor Quibble and Captain Marrow, hints, a chapter-ending puzzle, original procedural pixel graphics, and local saves. It does **not** yet include a complete game, bespoke hand-painted assets, character animation sets, voice acting, or recorded/produced audio assets. It now includes an original, adaptive four-location Web Audio score and synthesized interaction effects.
 
 ## Repository development rules
 
