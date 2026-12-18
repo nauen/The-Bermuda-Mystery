@@ -8,7 +8,7 @@ const plan = readFileSync(new URL('../TEST_PLAN.md', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script, 'The game must have an inline script');
 new Script(script, { filename: 'index.html' });
-for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'choices', 'motion', 'audio', 'save', 'reset', 'hint']) {
+for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'chapterTitle', 'choices', 'motion', 'audio', 'save', 'reset', 'hint']) {
   assert.match(html, new RegExp('id="'+id+'"'), 'Missing UI element: '+id);
 }
 for (const room of ['office', 'dock', 'island', 'lab', 'sublevel', 'observatory']) {
@@ -107,6 +107,7 @@ assert.match(element('#journal').textContent, /11\/18/, 'Chapter One journal ent
 assert.match(element('#dialogue').textContent, /END OF CHAPTER ONE/);
 click('machine');
 assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'sublevel', 'Chapter Two lift must open');
+assert.match(element('#chapterTitle').textContent, /Chapter Two/, 'Chapter title must change after the lift');
 click('scientist');
 assert.equal(element('#choices').children.length, 4, 'Dr Vale should have dialogue choices');
 element('#choices').children[0].onclick();
