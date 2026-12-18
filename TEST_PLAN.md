@@ -12,6 +12,14 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Verify pointer hover labels for each interactive object.
 - [ ] Leave the archive, return from the dock, and confirm state is preserved.
 
+## Pixel-art animation and motion accessibility
+- [ ] Hover each scene object; verify the corner outline matches the interactive hitbox and disappears on mouse leave.
+- [ ] Verify the professor and captain breathe and blink when animation is enabled.
+- [ ] Enable Reduce motion; verify ambient motion stops while all scenes remain playable.
+- [ ] Reload and verify the reduced-motion preference persists independently of the save.
+- [ ] Disable Reduce motion and verify animation resumes without time jumps.
+- [ ] Verify the game works with keyboard-only hotspot buttons without hovering the canvas.
+
 ## Dialogue trees
 - [ ] Talk to Professor Quibble once to receive the hairpin, then again to open four dialogue choices.
 - [ ] Select each professor topic; verify the reply and that choices close.
