@@ -6,13 +6,17 @@ An original point-and-click mystery adventure about a student, a missing researc
 
 Open `index.html` in a modern browser. No build process or external dependencies.
 
-Click scene objects to interact. Choose **Look** to inspect objects, **Use / Talk** to interact, or select an inventory item and click a target. Press **H** for contextual hints. Press **M** or click **♫ Sound** to toggle the original synthesized soundtrack and effects. Sound starts only after user interaction, in accordance with browser autoplay restrictions. Progress saves locally in the browser.
+Click scene objects to interact, or use the keyboard-focusable **Scene objects** buttons below the inventory. Choose **Look** to inspect objects, **Use / Talk** to interact, or select an inventory item and click a target. Press **H** for contextual hints. Press **M** or click **♫ Sound** to toggle the original synthesized soundtrack and effects. Sound starts only after user interaction, in accordance with browser autoplay restrictions. Progress saves locally in the browser.
 
 ## Chapter One — The Missing Footnote
 
 Explore a university archive, convince a skeptical ferry captain, travel to an uncharted island, and discover the truth behind Research Station K-13.
 
 The prototype includes four interconnected locations, inventory combinations, character dialogue, hints, a chapter-ending puzzle, original procedural pixel graphics, and local saves. It does **not** yet include a complete game, bespoke hand-painted assets, character animation sets, voice acting, or recorded/produced audio assets. It now includes an original, adaptive four-location Web Audio score and synthesized interaction effects.
+
+## Repository development rules
+
+See [AGENTS.md](AGENTS.md) for coding conventions, accessibility, offline requirements, save compatibility, puzzle design, and the definition of done. GitHub Actions runs dependency-free static checks from [tests/check.mjs](tests/check.mjs) on pushes and pull requests.
 
 ## Development direction
 
