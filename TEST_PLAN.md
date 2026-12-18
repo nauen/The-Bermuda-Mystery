@@ -29,6 +29,14 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Attempt incorrect item/object combinations; no puzzle progress should occur.
 - [ ] Verify hints point toward the next valid puzzle action.
 
+## Investigation journal and save validation
+- [ ] Open the journal with **J** and its button; verify the button's expanded state.
+- [ ] Verify opening clue appears immediately, with no future discoveries leaked.
+- [ ] Collect the compass and radio transcript; verify the matching entries appear once.
+- [ ] Change scenes and reload; verify evidence is reconstructed from saved inventory and flags.
+- [ ] Corrupt saved inventory and flag types manually; verify invalid entries are discarded without crashing.
+- [ ] Navigate the journal using keyboard only and verify it is hidden when collapsed.
+
 ## Audio
 - [ ] Confirm no audio plays on page load.
 - [ ] Click **♫ Sound: Off**; confirm audible score and pressed state.
@@ -51,7 +59,7 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Verify dialogue announcements through the `aria-live` region.
 - [ ] Verify audio toggle exposes `aria-pressed`.
 - [ ] Check contrast and focus visibility at 200% zoom.
-- [ ] Note current limitation: scene hotspots are mouse/touch-driven; a keyboard-accessible scene object list is still required.
+- [ ] Scene hotspots have equivalent keyboard-focusable scene-object buttons; verify each one is operable using Tab and Enter.
 
 ## Known scope limits
 The current browser prototype is not an Adventure Game Studio project, does not yet have authored sprite sheets, full animations, recorded soundtrack files, additional chapters, or automated regression tests.
