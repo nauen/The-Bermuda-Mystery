@@ -8,7 +8,7 @@ const plan = readFileSync(new URL('../TEST_PLAN.md', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script, 'The game must have an inline script');
 new Script(script, { filename: 'index.html' });
-for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'choices', 'audio', 'save', 'reset', 'hint']) {
+for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'choices', 'motion', 'audio', 'save', 'reset', 'hint']) {
   assert.match(html, new RegExp('id="'+id+'"'), 'Missing UI element: '+id);
 }
 for (const room of ['office', 'dock', 'island', 'lab']) {
@@ -19,6 +19,8 @@ for (const object of ['professor', 'drawer', 'radio', 'captain', 'boat', 'genera
 }
 assert.match(script, /function renderHotspots\(/, 'Keyboard scene controls required');
 assert.match(script, /function toggleAudio\(/, 'Audio control required');
+assert.match(script, /function toggleMotion\(/, 'Reduced-motion control required');
+assert.match(script, /hoveredObject/, 'Hotspot highlight required');
 assert.match(script, /function renderJournal\(/, 'Investigation journal required');
 assert.match(script, /function professorDialogue\(/, 'Professor dialogue tree required');
 assert.match(script, /function captainDialogue\(/, 'Captain dialogue tree required');
@@ -46,6 +48,7 @@ function element(id) {
   return elements.get(id);
 }
 const document = {
+  body: { classList: { toggle() {} } },
   querySelector(selector) { return element(selector); },
   createElement(tag) { return { tag, textContent: '', children: [], setAttribute() {}, append(...children) { this.children.push(...children); } }; }
 };
@@ -69,6 +72,11 @@ function select(name) {
   assert.ok(button, 'Missing inventory item: '+name);
   button.onclick();
 }
+element('#motion').onclick();
+assert.equal(element('#motion').textContent, 'Reduce motion: On');
+assert.equal(stored['bermuda-motion-v1'], '1');
+element('#motion').onclick();
+assert.equal(element('#motion').textContent, 'Reduce motion: Off');
 click('professor');
 click('professor');
 assert.equal(element('#choices').children.length, 4, 'Professor should offer four dialogue options');
