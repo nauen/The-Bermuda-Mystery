@@ -57,6 +57,13 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Save and reload in each new room; verify access gates remain correct.
 - [ ] Return to the lab and revisit the unwritten floor; verify no inventory soft locks.
 
+## Dialogue transcript
+- [ ] Open Dialogue history with T and its button; verify the expanded state changes.
+- [ ] Speak with each character and verify responses appear with their scene names.
+- [ ] Reload and verify the last 40 transcript entries are restored.
+- [ ] Verify older entries are discarded after more than 40 interactions.
+- [ ] Verify invalid transcript entries in saved JSON are ignored safely.
+
 ## Investigation journal and save validation
 - [ ] Open the journal with **J** and its button; verify the button's expanded state.
 - [ ] Verify opening clue appears immediately, with no future discoveries leaked.
