@@ -53,7 +53,7 @@ Each of the six rooms has a distinct minor/ambiguous motif, synthesized using os
 
 ## QA
 
-See [TEST_PLAN.md](TEST_PLAN.md) for a manual regression checklist. Automated browser tests and full end-to-end playtesting have not yet been performed.
+See [TEST_PLAN.md](TEST_PLAN.md) for a manual regression checklist. The dependency-free Node.js CI harness simulates the complete critical path through both chapters, including puzzle gates, conversations, the journal, and save state. It is not a real browser: visual, audio, mobile, and cross-browser manual playtesting remain outstanding.
 
 ## License
 
