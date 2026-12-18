@@ -45,6 +45,18 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Attempt incorrect item/object combinations; no puzzle progress should occur.
 - [ ] Verify hints point toward the next valid puzzle action.
 
+## Chapter Two — The Unwritten Floor
+- [ ] Complete Chapter One and click the machine again; verify the lift opens to the unwritten floor.
+- [ ] Talk to Dr. Vale and verify four dialogue choices with distinct responses.
+- [ ] Take the memory cylinder from the recorder.
+- [ ] Attempt the bulkhead before decoding the research log; verify access is denied.
+- [ ] Use the research log on the specimen cabinet, then the cylinder on the bulkhead.
+- [ ] Enter the observatory and try the console before aligning the telescope; verify access is denied.
+- [ ] Use the cylinder on the telescope, then the compass on the console.
+- [ ] Verify END OF CHAPTER TWO, the restored flag, and 18/18 evidence entries.
+- [ ] Save and reload in each new room; verify access gates remain correct.
+- [ ] Return to the lab and revisit the unwritten floor; verify no inventory soft locks.
+
 ## Investigation journal and save validation
 - [ ] Open the journal with **J** and its button; verify the button's expanded state.
 - [ ] Verify opening clue appears immediately, with no future discoveries leaked.
