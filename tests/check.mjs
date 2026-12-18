@@ -28,3 +28,61 @@ assert.match(script, /state\.flags\.finished=true/, 'Chapter ending required');
 assert.match(readme, /Manual playtest path/, 'Walkthrough must be documented');
 assert.match(plan, /Puzzle completion/, 'Regression plan must cover puzzles');
 console.log('PASS: game script syntax, scenes, interactions, accessibility, saves, audio, and documentation');
+
+ 
+// Dependency-free headless simulation of the complete Chapter One critical path.
+const elements = new Map();
+function element(id) {
+  if (!elements.has(id)) elements.set(id, {
+    id, textContent: '', children: [], hidden: true,
+    setAttribute() {}, addEventListener(type, handler) { this['on'+type] = handler; },
+    replaceChildren(...children) { this.children = children; },
+    append(...children) { this.children.push(...children); },
+    getContext() { return { fillRect() {}, fillText() {}, set fillStyle(value) {}, set font(value) {} }; },
+    getBoundingClientRect() { return { left: 0, top: 0, width: 640, height: 360 }; }
+  });
+  return elements.get(id);
+}
+const document = {
+  querySelector(selector) { return element(selector); },
+  createElement(tag) { return { tag, textContent: '', children: [], setAttribute() {}, append(...children) { this.children.push(...children); } }; }
+};
+const stored = {};
+const localStorage = {
+  getItem(key) { return stored[key] ?? null; },
+  setItem(key, value) { stored[key] = value; },
+  removeItem(key) { delete stored[key]; }
+};
+const window = { addEventListener(type, handler) { this['on'+type] = handler; } };
+new Function('document', 'window', 'localStorage', 'requestAnimationFrame', 'confirm', 'location', script)(
+  document, window, localStorage, () => {}, () => true, { reload() {} }
+);
+function click(name) {
+  const button = element('#hotspots').children.find(child => child.textContent === name);
+  assert.ok(button, 'Missing scene hotspot: '+name);
+  button.onclick();
+}
+function select(name) {
+  const button = element('#inventory').children.find(child => child.textContent === name);
+  assert.ok(button, 'Missing inventory item: '+name);
+  button.onclick();
+}
+click('professor');
+select('Bent hairpin'); click('drawer');
+select('Brass compass'); click('radio'); click('radio');
+click('notice'); click('door');
+click('boat');
+assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'dock', 'Ferry must be gated');
+select('Expedition notice'); click('captain'); click('boat');
+click('station');
+assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'island', 'Station must be gated');
+select('Brass compass'); click('generator'); click('station');
+click('locker');
+select('Radio transcript'); click('terminal');
+select('Research log'); click('machine');
+const completed = JSON.parse(stored['bermuda-save-v1']);
+assert.equal(completed.flags.finished, true, 'Chapter One must be solvable');
+assert.equal(completed.room, 'lab');
+assert.match(element('#journal').textContent, /11\/11/, 'All journal entries must unlock');
+assert.match(element('#dialogue').textContent, /END OF CHAPTER ONE/);
+console.log('PASS: end-to-end puzzle simulation, gating, saves, and complete evidence journal');
