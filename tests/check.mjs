@@ -8,7 +8,7 @@ const plan = readFileSync(new URL('../TEST_PLAN.md', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script, 'The game must have an inline script');
 new Script(script, { filename: 'index.html' });
-for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'chapterTitle', 'choices', 'motion', 'audio', 'save', 'reset', 'hint']) {
+for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'history', 'historyPanel', 'historyEntries', 'chapterTitle', 'choices', 'motion', 'audio', 'save', 'reset', 'hint']) {
   assert.match(html, new RegExp('id="'+id+'"'), 'Missing UI element: '+id);
 }
 for (const room of ['office', 'dock', 'island', 'lab', 'sublevel', 'observatory']) {
@@ -22,6 +22,7 @@ assert.match(script, /function toggleAudio\(/, 'Audio control required');
 assert.match(script, /function toggleMotion\(/, 'Reduced-motion control required');
 assert.match(script, /hoveredObject/, 'Hotspot highlight required');
 assert.match(script, /function renderJournal\(/, 'Investigation journal required');
+assert.match(script, /function renderHistory\(/, 'Dialogue transcript required');
 assert.match(script, /function professorDialogue\(/, 'Professor dialogue tree required');
 assert.match(script, /function captainDialogue\(/, 'Captain dialogue tree required');
 assert.match(script, /function toggleJournal\(/, 'Accessible journal toggle required');
@@ -124,5 +125,10 @@ const chapterTwo = JSON.parse(stored['bermuda-save-v1']);
 assert.equal(chapterTwo.flags.restored,true,'Chapter Two must be solvable');
 assert.match(element('#journal').textContent,/18\/18/);
 assert.match(element('#dialogue').textContent,/END OF CHAPTER TWO/);
+element('#history').onclick();
+assert.equal(element('#historyPanel').hidden,false,'Transcript should open');
+assert.ok(element('#historyEntries').children.length>=20,'Transcript should include past interactions');
+assert.ok(chapterTwo.history.length<=40,'Transcript history must be bounded');
+assert.match(chapterTwo.history.at(-1).text,/END OF CHAPTER TWO/,'Ending should appear in transcript');
 console.log('PASS: Chapter Two dialogue, gating, telescope and chronology restoration');
 console.log('PASS: end-to-end puzzle simulation, gating, saves, and complete evidence journal');
