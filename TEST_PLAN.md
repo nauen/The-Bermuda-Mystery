@@ -1,0 +1,57 @@
+# Manual regression test plan
+
+This checklist is a **test plan**, not a claim that the tests have been executed.
+
+## Startup and navigation
+- [ ] Open `index.html` on desktop Chrome, Firefox, and Safari.
+- [ ] Verify the archive renders at a 16:9 aspect ratio with no console errors.
+- [ ] Resize the window and confirm hotspots still match visible objects.
+- [ ] Select **Look**, click a professor or radio, and verify descriptive text.
+- [ ] Select **Use / Talk** and confirm interactions work.
+- [ ] Confirm **L**, **U**, and **H** shortcuts work.
+- [ ] Verify pointer hover labels for each interactive object.
+- [ ] Leave the archive, return from the dock, and confirm state is preserved.
+
+## Puzzle completion
+- [ ] Talk to Professor Quibble; acquire Bent hairpin.
+- [ ] Use Bent hairpin on drawer; acquire Brass compass.
+- [ ] Use Brass compass on radio; activate frequency.
+- [ ] Click radio again; acquire Radio transcript.
+- [ ] Click expedition notice; acquire Expedition notice.
+- [ ] Go to dock; attempt ferry before permission (must refuse).
+- [ ] Use Expedition notice on Captain Marrow; unlock ferry.
+- [ ] Board ferry; arrive on island.
+- [ ] Attempt station entry before powering generator (must refuse).
+- [ ] Use Brass compass on generator; unlock station.
+- [ ] Enter station; open locker; acquire Research log.
+- [ ] Use Radio transcript on terminal; unlock machine.
+- [ ] Use Research log on machine; display Chapter One ending.
+- [ ] Attempt incorrect item/object combinations; no puzzle progress should occur.
+- [ ] Verify hints point toward the next valid puzzle action.
+
+## Audio
+- [ ] Confirm no audio plays on page load.
+- [ ] Click **♫ Sound: Off**; confirm audible score and pressed state.
+- [ ] Move between archive, dock, island, and lab; verify music changes.
+- [ ] Acquire an item and activate the radio; verify distinct interaction sounds.
+- [ ] Press **M**; confirm soundtrack stops and button reads **♫ Sound: Off**.
+- [ ] Press **M** again; confirm soundtrack resumes without duplicate overlapping loops.
+- [ ] Test browsers that block or lack Web Audio; gameplay should remain functional.
+- [ ] Confirm audio state is not restored automatically after reload.
+
+## Save and recovery
+- [ ] Save mid-puzzle, reload, and confirm room, inventory, and flags persist.
+- [ ] Reload after Chapter One ending; verify completion flag persists.
+- [ ] Restart, accept confirmation, and verify the opening state is restored.
+- [ ] Restart, cancel confirmation, and verify progress is untouched.
+- [ ] Disable localStorage; verify the game remains playable without persistent saves.
+
+## Accessibility and usability
+- [ ] Verify all action and inventory buttons are keyboard-focusable.
+- [ ] Verify dialogue announcements through the `aria-live` region.
+- [ ] Verify audio toggle exposes `aria-pressed`.
+- [ ] Check contrast and focus visibility at 200% zoom.
+- [ ] Note current limitation: scene hotspots are mouse/touch-driven; a keyboard-accessible scene object list is still required.
+
+## Known scope limits
+The current browser prototype is not an Adventure Game Studio project, does not yet have authored sprite sheets, full animations, recorded soundtrack files, additional chapters, or automated regression tests.
