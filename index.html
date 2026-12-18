@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Bermuda Mystery — The Missing Footnote</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101322;color:#f5e8c9;font:16px Georgia,serif;display:grid;place-items:center;min-height:100vh}main{width:min(100%,1050px);padding:16px}h1{font-size:clamp(25px,4vw,42px);letter-spacing:3px;text-align:center;margin:8px}header p{text-align:center;color:#b5a9a0;margin:5px 0 16px}.frame{position:relative;border:8px ridge #69573f;box-shadow:0 12px 45px #000b;background:#141a29}canvas{width:100%;display:block;image-rendering:pixelated;cursor:crosshair;aspect-ratio:16/9}#caption{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;min-height:43px;background:#0b0c1bcc;color:#ffe9ac;text-align:center;pointer-events:none}#panel{background:#242335;border:2px solid #63583f;padding:12px;min-height:160px}#dialogue{min-height:66px;line-height:1.45}#actions,#inventory,#hotspots,#choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}button{background:#3a3444;border:1px solid #b39b67;border-radius:3px;color:#ffe9b8;padding:8px 12px;font:inherit;cursor:pointer}button:hover,button:focus{background:#69503f;outline:1px solid #e8ca85}button.selected{background:#796040}#choices{padding:6px 0}#choices:empty{display:none}#choices button{background:#39384d;border-color:#aa926e}#journalPanel{margin-top:12px;padding:12px;border:1px solid #6f604d;background:#171c2b}#journalPanel[hidden]{display:none}#journalEntries{margin:8px 0 0;padding-left:22px}#journalEntries li{margin:5px 0}#journalEntries li::marker{color:#d7b777}#historyPanel{margin-top:12px;padding:12px;border:1px solid #6f604d;background:#171c2b}#historyPanel[hidden]{display:none}#historyEntries{max-height:230px;overflow:auto;margin:8px 0 0;padding-left:22px}#historyEntries li{margin:7px 0;line-height:1.35}#hotspots{margin-top:10px;border-top:1px solid #62516a;padding-top:10px}#hotspots button{font-size:13px;padding:5px 8px}#hotspots button:focus-visible{outline:2px solid #fff0a8}body.reduced-motion canvas{animation:none}#scene:focus-visible{outline:3px solid #ffe6a1;outline-offset:-4px}small{color:#c6b6a0}footer{margin-top:12px;text-align:center;color:#a89c95;font-size:13px}</style></head>
-<body><main><header><h1>THE BERMUDA MYSTERY</h1><p id="chapterTitle">Chapter One: The Missing Footnote</p></header><div class="frame"><canvas id="scene" width="640" height="360" tabindex="0" role="img" aria-label="Pixel art scene. Use the scene objects buttons below to interact"></canvas><div id="caption">Move over objects to investigate. Click to interact.</div></div><section id="panel"><div id="dialogue" aria-live="polite"></div><div id="choices" role="group" aria-label="Dialogue choices"></div><div id="actions"><button id="look">Look</button><button id="use">Use / Talk</button><button id="hint">Hint</button><button id="journal" aria-expanded="false" aria-controls="journalPanel">Journal (J)</button><button id="history" aria-expanded="false" aria-controls="historyPanel">Dialogue history (T)</button><button id="motion" aria-pressed="false">Reduce motion: Off</button><button id="audio" aria-pressed="false">♫ Sound: Off</button><button id="save">Save</button><button id="reset">Restart</button></div><div id="inventory" aria-label="Inventory"></div><div id="hotspots" role="group" aria-label="Accessible scene objects"></div><section id="journalPanel" hidden aria-label="Investigation journal"><strong>CASE NOTES — K-13</strong><ol id="journalEntries"></ol></section><section id="historyPanel" hidden aria-label="Dialogue history"><strong>RECENT CONVERSATIONS</strong><ol id="historyEntries"></ol></section><small>Choose an inventory object, then click a scene object. Keyboard: L = look, U = use, H = hint, J = journal, T = dialogue history, M = music. Scene objects are also accessible using the buttons below. Saves are local to this browser.</small></section><footer>Original procedural pixel art and synthesized adaptive music. No external assets or dependencies.</footer></main>
+<body><main><header><h1>THE BERMUDA MYSTERY</h1><p id="chapterTitle">Chapter One: The Missing Footnote</p></header><div class="frame"><canvas id="scene" width="640" height="360" tabindex="0" role="img" aria-label="Pixel art scene. Use the scene objects buttons below to interact"></canvas><div id="caption">Move over objects to investigate. Click to interact.</div></div><section id="panel"><div id="dialogue" aria-live="polite"></div><div id="choices" role="group" aria-label="Dialogue choices"></div><div id="actions"><button id="look" aria-pressed="false">Look</button><button id="use" aria-pressed="true">Use / Talk</button><button id="combine" aria-pressed="false">Combine (C)</button><button id="hint">Hint</button><button id="journal" aria-expanded="false" aria-controls="journalPanel">Journal (J)</button><button id="history" aria-expanded="false" aria-controls="historyPanel">Dialogue history (T)</button><button id="motion" aria-pressed="false">Reduce motion: Off</button><button id="audio" aria-pressed="false">♫ Sound: Off</button><button id="save">Save</button><button id="reset">Restart</button></div><div id="inventory" aria-label="Inventory"></div><div id="hotspots" role="group" aria-label="Accessible scene objects"></div><section id="journalPanel" hidden aria-label="Investigation journal"><strong>CASE NOTES — K-13</strong><ol id="journalEntries"></ol></section><section id="historyPanel" hidden aria-label="Dialogue history"><strong>RECENT CONVERSATIONS</strong><ol id="historyEntries"></ol></section><small>Look examines inventory and scene objects. Use selects an item for a scene target. Combine selects two inventory items. Keyboard: L = look, U = use, C = combine, H = hint, J = journal, T = dialogue history, M = music. Scene objects are also accessible using the buttons below. Saves are local to this browser.</small></section><footer>Original procedural pixel art and synthesized adaptive music. No external assets or dependencies.</footer></main>
 <script>
 (()=>{'use strict';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),caption=document.querySelector('#caption'),dialogue=document.querySelector('#dialogue'),inventory=document.querySelector('#inventory'),hotspots=document.querySelector('#hotspots');
@@ -17,6 +17,22 @@ observatory:{name:'The Observatory of Lost Days',objects:[['hatch',6,123,83,187]
 };
 const descriptions={professor:'Professor Quibble is arguing with a filing cabinet. The cabinet appears to be winning.',desk:'A desk containing seventeen rejected theses and one suspiciously clean coffee ring.',drawer:'The drawer is locked. Its label reads: IMPORTANT THINGS, MOSTLY BISCUITS.',radio:'An ancient radio whispers numbers between bursts of static.',door:'The archive exit. Beyond it lies the harbor and a worrying number of seagulls.',notice:'An expedition notice: K-13 disappeared in 1962. Someone has recently crossed out the date.',captain:'Captain Marrow. His beard has its own maritime insurance.',boat:'The ferry is called THE PROBABLY. Its safety record is grammatically ambiguous.',crate:'A shipping crate stamped PROPERTY OF RESEARCH STATION K-13.',sea:'The sea is far too still. Even the waves seem to be listening.',officeDoor:'A path back to the university.',station:'A research station abandoned for decades. Its windows glow when nobody is looking.',antenna:'An antenna bent toward the ground, as though receiving transmissions from below.',beach:'Black sand and a perfectly dry patch of ocean.',boatBack:'The ferry waits with its engine idling nervously.',generator:'A dead generator with a socket shaped like a brass compass.',terminal:'A terminal with a blinking prompt: ENTER THE YEAR THAT NEVER HAPPENED.',locker:'A locker with a very old university crest.',mirror:'Your reflection blinks a second too late.',exit:'The corridor back to the island.',machine:'A device labeled CHRONOLOGICAL ERROR CORRECTOR. Someone scratched out CORRECTOR.',lift:'A lift that has only one button, labeled BELOW.',scientist:'Dr. Vale appears on a flickering monitor, although the monitor is not plugged in.',recorder:'A wax-cylinder recorder that seems to remember conversations before they occur.',cabinet:'A specimen cabinet with a slot for a research log.',bulkhead:'A pressure door leading to the observatory. A red light marks it sealed.',hatch:'A ladder down to the unwritten floor.',telescope:'A telescope aimed at a patch of sky where a day has gone missing.',clock:'A mechanical clock with thirteen hours and no hands.',console:'The Observatory controls. The display asks for a STABLE CHRONOLOGY.',window:'Through the window, the stars are arranged like letters spelling your name.'};
 let state={room:'office',mode:'use',selected:null,items:[],flags:{},lines:0,history:[]};
+const itemDescriptions={
+'Bent hairpin':'A bent hairpin from the professor. Small enough to fit a keyhole.',
+'Brass compass':'Its needle points down, toward a place below ordinary geography.',
+'Expedition notice':'The ferry schedule on the reverse lists every crossing as yesterday. The passenger column is blank; traces of carbon remain.',
+'Radio transcript':'The voice repeats 1963, followed by a list of reversed ferry numbers and a sequence of pulses. They look like coordinates.',
+'Research log':'Tomorrow’s photographs are disturbing, but the technical pages are useful: a thirteen-hour calibration table and unfamiliar coordinate symbols.',
+'Memory cylinder':'Wax grooves hold a voice and a repeating pulse. The telescope needs the sequence translated into its own coordinate system.',
+'Chronology notes':'You have translated the radio pulses using the log’s calibration table. The result is a sequence for tuning the memory cylinder.',
+'Tuned cylinder':'The translated sequence has been scratched into the unused rim of the cylinder. It can now guide the observatory telescope.',
+'Passenger manifest':'The broadcast numbers reveal the hidden carbon markings on the notice. Four names and a fifth entry: SUBJECT 04. Ask the captain.'
+};
+const combinations=[
+[['Radio transcript','Research log'],'Chronology notes','The calibration table translates the radio pulses into a sequence of thirteen coordinates. You write down the chronology notes.'],
+[['Chronology notes','Memory cylinder'],'Tuned cylinder','Using the chronology notes, you mark the unused rim of the cylinder with the thirteen-coordinate sequence. The grooves remain intact.'],
+[['Expedition notice','Radio transcript'],'Passenger manifest','You match the reversed ferry numbers to the faint carbon markings. A fifth passenger is listed: SUBJECT 04. You reconstruct the passenger manifest.']
+];
 const clues=[
 ['opening','The advisor disappeared after asking you to investigate the missing year.'],
 ['hairpin','Professor Quibble supplied a bent hairpin.'],
@@ -37,6 +53,7 @@ const clues=[
 ['aligned','The telescope identifies the missing day in the night sky.'],
 ['restored','The missing day has been anchored, but the ocean remembers.']
 ];
+const optionalClues=[['manifest','An invisible passenger was listed as SUBJECT 04.'],['witness','Marrow remembers the fifth passenger: you, older and carrying a stopped watch.']];
 function evidence(){
 const f=state.flags;
 return {opening:true,hairpin:has('Bent hairpin'),drawer:!!f.drawer,frequency:!!f.frequency,transcript:has('Radio transcript'),notice:has('Expedition notice'),pass:!!f.pass,power:!!f.power,log:has('Research log'),code:!!f.code,finished:!!f.finished,sublevel:!!f.sublevel,vale:!!f.vale,cylinder:has('Memory cylinder'),archive:!!f.archive,bulkhead:!!f.bulkhead,aligned:!!f.aligned,restored:!!f.restored};
@@ -46,6 +63,9 @@ const list=document.querySelector('#journalEntries');list.replaceChildren();
 const found=evidence();let count=0;
 for(const [id,description] of clues){if(found[id]){const li=document.createElement('li');li.textContent=description;list.append(li);count++}}
 document.querySelector('#journal').textContent='Journal (J) · '+count+'/'+clues.length;
+const bonus=[has('Passenger manifest'),!!state.flags.witness];
+for(let i=0;i<optionalClues.length;i++){if(bonus[i]){const li=document.createElement('li');li.textContent='Optional — '+optionalClues[i][1];list.append(li)}}
+if(bonus.some(Boolean))document.querySelector('#journal').textContent+=' · +'+bonus.filter(Boolean).length+' optional';
 }
 function toggleJournal(){
 const panel=document.querySelector('#journalPanel'),open=panel.hidden;
@@ -114,21 +134,48 @@ conversation('Captain Marrow peers toward the horizon. “The sea keeps its own 
 
 function has(i){return state.items.includes(i)}
 function give(i){if(!has(i))state.items.push(i);state.selected=null;renderInventory();renderJournal();saved()}
-function renderInventory(){inventory.replaceChildren();let tag=document.createElement('span');tag.textContent='Inventory: ';inventory.append(tag);if(!state.items.length){let s=document.createElement('em');s.textContent='Your pockets contain only academic debt.';inventory.append(s)}state.items.forEach(i=>{let b=document.createElement('button');b.textContent=i;b.className=state.selected===i?'selected':'';b.onclick=()=>{state.selected=state.selected===i?null:i;renderInventory();renderHotspots();say(state.selected?'Selected '+i+'. Click an object to use it.':'Put away '+i+'.')};inventory.append(b)})}
+function combineItems(a,b){
+const recipe=combinations.find(([pair])=>pair.includes(a)&&pair.includes(b)&&a!==b);
+state.selected=null;renderInventory();renderHotspots();
+if(!recipe){say('Those two items do not reveal anything new. Both remain in your inventory.');return}
+const [,result,message]=recipe;
+if(has(result)){say('You have already made '+result+'. Both original items are still available.');return}
+give(result);say(message);
+}
+function chooseItem(i){
+clearChoices();
+if(state.mode==='look'){state.selected=null;say(itemDescriptions[i]||'You examine '+i+'.');return}
+if(state.mode==='combine'&&state.selected&&state.selected!==i){combineItems(state.selected,i);return}
+state.selected=state.selected===i?null:i;renderInventory();renderHotspots();
+say(state.selected?'Selected '+i+'. '+(state.mode==='combine'?'Choose another inventory item to combine.':'Click a scene object to use it.'):'Put away '+i+'.');
+}
+function renderInventory(){
+const focused=Array.from(inventory.children).find(child=>child===document.activeElement)?.textContent;
+inventory.replaceChildren();const tag=document.createElement('span');tag.textContent='Inventory: ';inventory.append(tag);
+if(!state.items.length){const s=document.createElement('em');s.textContent='Your pockets contain only academic debt.';inventory.append(s)}
+state.items.forEach(i=>{const b=document.createElement('button');b.textContent=i;b.className=state.selected===i?'selected':'';b.setAttribute('aria-pressed',String(state.selected===i));b.setAttribute('aria-label',(state.mode==='look'?'Examine ':state.mode==='combine'?'Combine with ':'Select ')+i);b.onclick=()=>chooseItem(i);inventory.append(b);if(focused===i)b.focus?.()});
+}
 function renderHotspots(){
 const chapter=state.room==='sublevel'||state.room==='observatory'?'Chapter Two: The Unwritten Floor':'Chapter One: The Missing Footnote';
 document.querySelector('#chapterTitle').textContent=chapter;
-hotspots.replaceChildren();let tag=document.createElement('span');tag.textContent='Scene objects: ';hotspots.append(tag);rooms[state.room].objects.forEach(o=>{let b=document.createElement('button');b.textContent=o[0].replace(/([A-Z])/g,' $1');b.setAttribute('aria-label',(state.selected?'Use '+state.selected+' with ':'Interact with ')+b.textContent);b.onclick=()=>act(o[0]);hotspots.append(b)})}
-function act(id){clearChoices();const oldRoom=state.room;if(state.mode==='look'&&!state.selected){say(descriptions[id]);return}
+const focused=Array.from(hotspots.children).find(child=>child===document.activeElement)?.textContent;
+hotspots.replaceChildren();let tag=document.createElement('span');tag.textContent='Scene objects: ';hotspots.append(tag);rooms[state.room].objects.forEach(o=>{let b=document.createElement('button');b.textContent=o[0].replace(/([A-Z])/g,' $1');b.setAttribute('aria-label',(state.mode==='look'?'Examine ':state.mode==='use'&&state.selected?'Use '+state.selected+' with ':'Interact with ')+b.textContent);b.onclick=()=>act(o[0]);hotspots.append(b);if(focused===b.textContent)b.focus?.()});
+if(focused&&!Array.from(hotspots.children).some(child=>child===document.activeElement))hotspots.children[1]?.focus?.();
+}
+function act(id){clearChoices();const oldRoom=state.room;
+if(state.mode==='look'){say(descriptions[id]);return}
+if(state.mode==='combine'){say('Combine works with two inventory items. Choose Use / Talk to interact with the scene.');return}
 const item=state.selected;state.selected=null;renderInventory();renderHotspots();
 if(item){if(id==='drawer'&&item==='Bent hairpin'){state.flags.drawer=true;give('Brass compass');say('The hairpin opens the drawer. Inside: a compass pointing resolutely downward. Also, a biscuit older than tenure.');return}
 if(id==='radio'&&item==='Brass compass'){state.flags.frequency=true;say('The compass needle oscillates. The radio crackles: “1963 was never here.” A second voice says: “Please stop calling.”');return}
+if(id==='captain'&&item==='Passenger manifest'){state.flags.witness=true;say('Marrow goes pale. “The fifth passenger was you. Older, mind. You carried a watch that had stopped at thirteen. I thought I would never see you again.”');return}
 if(id==='captain'&&item==='Expedition notice'){state.flags.pass=true;say('Marrow: “K-13? I ferried them there yesterday. Or sixty-four years ago. Both were Tuesdays. All right, aboard.”');return}
 if(id==='generator'&&item==='Brass compass'){state.flags.power=true;say('The compass fits the socket. The generator wakes with a sound like a disappointed whale. The station door unlocks.');return}
 if(id==='terminal'&&item==='Radio transcript'){state.flags.code=true;say('You type 1963. The terminal answers: “CORRECT. THAT YEAR HAS BEEN REMOVED.” The machine begins to breathe.');return}
 if(id==='cabinet'&&item==='Research log'&&state.flags.finished){state.flags.archive=true;say('The cabinet reads the log. It prints a brass access strip: OBSERVATORY / MEMORY REQUIRED. The log describes an impossible thirteenth hour.');return}
 if(id==='bulkhead'&&item==='Memory cylinder'&&state.flags.archive){state.flags.bulkhead=true;say('The cylinder sings into the pressure lock. A door that has never been opened remembers how to open.');return}
-if(id==='telescope'&&item==='Memory cylinder'&&state.flags.bulkhead){state.flags.aligned=true;say('Through the telescope, the cylinder plays a memory of the missing day. The stars align into the number 13.');return}
+if(id==='telescope'&&item==='Memory cylinder'){say(state.flags.aligned?'The telescope already holds the missing day.':'The raw recording drifts out of phase. Use the radio transcript and research log to translate its coordinates, then combine the notes with the cylinder.');return}
+if(id==='telescope'&&item==='Tuned cylinder'&&state.flags.bulkhead){state.flags.aligned=true;say('The tuned cylinder plays a memory of the missing day. The stars align into the number 13.');return}
 if(id==='console'&&item==='Brass compass'&&state.flags.aligned){state.flags.restored=true;say('The compass turns upward. The missing day returns to the calendar. The sea whispers: “That was only one.” END OF CHAPTER TWO.');return}
 if(id==='machine'&&item==='Research log'&&state.flags.code){state.flags.finished=true;say('The log fits the reader. A recording plays in your own voice: “Do not rescue us. You are the experiment.” Outside, the ocean rises vertically. END OF CHAPTER ONE.');return}
 say('That combination produces nothing except a troubling theory and a minor embarrassment.');return}
@@ -137,7 +184,7 @@ case 'professor':if(!has('Bent hairpin')){give('Bent hairpin');say('Quibble: “
 case 'notice':give('Expedition notice');say('You take the expedition notice. On its reverse is a ferry schedule with every departure listed as YESTERDAY.');break;
 case 'desk':say('Under a pile of dissertations: a note saying “The missing year is the key.” The note is signed by you, in handwriting you do not recognize.');break;
 case 'drawer':say(state.flags.drawer?'Empty except for a biscuit that may be legally classified as a fossil.':'Locked. Something metallic rattles inside.');break;
-case 'radio':if(state.flags.frequency){give('Radio transcript');say('You write down the impossible broadcast: “1963 was never here.”')}else say('Static, then your own voice says: “Try the compass.” You have never used this radio before.');break;
+case 'radio':if(state.flags.frequency){give('Radio transcript');say('You write down the impossible broadcast: “1963 was never here.” Reversed ferry numbers and rhythmic pulses follow.')}else say('Static, then your own voice says: “Try the compass.” You have never used this radio before.');break;
 case 'door':state.room='dock';say('At the harbor, a gull steals your dignity but leaves your wallet.');break;
 case 'officeDoor':state.room='office';say('The university still smells of chalk and bad decisions.');break;
 case 'captain':captainDialogue();break;
@@ -158,15 +205,26 @@ case 'recorder':give('Memory cylinder');say('The recorder ejects a wax cylinder.
 case 'cabinet':say(state.flags.archive?'The cabinet displays: OBSERVATORY / MEMORY REQUIRED.':'The cabinet accepts research logs. Its lock is older than its manufacturer.');break;
 case 'bulkhead':if(state.flags.bulkhead){state.room='observatory';say('The pressure door opens onto a room filled with stars. None are where they should be.')}else say('The bulkhead needs a memory cylinder, but the research log must first authorize access.');break;
 case 'hatch':state.room='sublevel';say('You descend the ladder into a floor that should not exist.');break;
-case 'telescope':say(state.flags.aligned?'The telescope is locked on the missing day. The console awaits a compass.':'A cylinder-shaped slot sits beneath the telescope eyepiece.');break;
+case 'telescope':say(state.flags.aligned?'The telescope is locked on the missing day. The console awaits a compass.':'A cylinder-shaped slot sits beneath the telescope eyepiece. A label reads: CALIBRATED RECORDINGS ONLY.');break;
 case 'clock':say('The clock has thirteen hours. At the thirteenth, its shadow points toward you.');break;
 case 'console':say(state.flags.restored?'The console reads: THE FIRST DAY IS HOME. TWELVE REMAIN.':state.flags.aligned?'The display reads: PLACE THE COMPASS TO ANCHOR THE DAY.':'The console needs the telescope aligned before it can restore a day.');break;
 case 'window':say('You watch the ocean arch upward, carrying a constellation inside it.');break;
 case 'exit':state.room='island';say('Outside, the trees have changed places. You decide not to mention it.');break;
 default:say(descriptions[id]||'You stare at it. It stares back, metaphorically.')}
-if(state.room!==oldRoom)renderHotspots();saved()}
-function hint(){clearChoices();let f=state.flags;if(state.room==='office')say(!has('Bent hairpin')?'Talk to Professor Quibble.':!f.drawer?'Try the hairpin on the drawer.':!f.frequency?'Use the brass compass on the radio.':!has('Radio transcript')?'Listen to the radio again.':'Take the notice, then head to the harbor.');else if(state.room==='dock')say(!f.pass?'Show the expedition notice to Captain Marrow.':'Click the ferry to travel.');else if(state.room==='island')say(!f.power?'Use the brass compass on the generator.':'Enter the research station.');else if(state.room==='lab')say(!has('Research log')?'Open the locker.':!f.code?'Use the radio transcript on the terminal.':!f.finished?'Use the research log on the machine.':'Click the machine to enter the hidden lift.');else if(state.room==='sublevel')say(!has('Memory cylinder')?'Take the memory cylinder from the recorder.':!f.archive?'Use the research log on the specimen cabinet.':!f.bulkhead?'Use the memory cylinder on the bulkhead.':'Enter the observatory through the bulkhead.');else say(!f.aligned?'Use the memory cylinder on the telescope.':!f.restored?'Use the brass compass on the console.':'The missing day is restored. Chapter Two is complete.')}
-document.querySelector('#look').onclick=()=>mode('look');document.querySelector('#use').onclick=()=>mode('use');function mode(m){clearChoices();state.mode=m;state.selected=null;renderInventory();renderHotspots();say(m==='look'?'Look mode: click an object for a description.':'Use mode: click an object to interact.')}
+if(state.room!==oldRoom){hoveredObject=null;caption.textContent='Explore '+rooms[state.room].name;renderHotspots()}saved()}
+function hint(){
+clearChoices();const f=state.flags,r=state.room;let message;
+if(r==='office')message=!has('Bent hairpin')?'Talk to Professor Quibble.':!f.drawer?'Try the hairpin on the drawer.':!f.frequency?'Use the brass compass on the radio.':!has('Radio transcript')?'Listen to the radio again.':!has('Expedition notice')?'Take the notice, then head to the harbor.':'Head to the harbor. You can show the notice to the captain.';
+else if(r==='dock')message=!has('Brass compass')||!has('Radio transcript')||!has('Expedition notice')?'Return to the archive and finish collecting the compass, radio transcript and expedition notice.':!f.pass?'Show the expedition notice to Captain Marrow.':'Click the ferry to travel.';
+else if(r==='island')message=!has('Brass compass')||!has('Radio transcript')?'Take the ferry back to the university archive for the compass and radio transcript.':!f.power?'Use the brass compass on the generator.':'Enter the research station.';
+else if(r==='lab')message=!has('Research log')?'Open the locker.':!has('Radio transcript')?'Return to the university archive via the island and harbor; record the radio broadcast.':!f.code?'Use the radio transcript on the terminal.':!f.finished?'Use the research log on the machine.':'Click the machine to enter the hidden lift.';
+else if(r==='sublevel')message=!has('Memory cylinder')?'Take the memory cylinder from the recorder.':!f.archive?'Use the research log on the specimen cabinet.':!f.bulkhead?'Use the memory cylinder on the bulkhead.':'Enter the observatory through the bulkhead.';
+else message=f.restored?'The missing day is restored. Chapter Two is complete.':f.aligned?'Use the brass compass on the console.':!has('Chronology notes')?'In Combine mode, select the radio transcript and research log to translate the coordinates.':!has('Tuned cylinder')?'In Combine mode, select the chronology notes and memory cylinder to tune it.':'Use the tuned cylinder on the telescope.';
+say(message);
+}
+function renderMode(){for(const [id,m] of [['look','look'],['use','use'],['combine','combine']]){const button=document.querySelector('#'+id);button.setAttribute('aria-pressed',String(state.mode===m));button.className=state.mode===m?'selected':''}}
+function mode(m){clearChoices();state.mode=m;state.selected=null;renderMode();renderInventory();renderHotspots();say(m==='look'?'Look mode: click an inventory or scene object for a description.':m==='combine'?'Combine mode: select two inventory items to try a combination.':'Use mode: click an object to interact, or select an inventory item and a scene target.')}
+document.querySelector('#look').onclick=()=>mode('look');document.querySelector('#use').onclick=()=>mode('use');document.querySelector('#combine').onclick=()=>mode('combine');
 document.querySelector('#hint').onclick=hint;document.querySelector('#save').onclick=()=>{saved();say('Progress saved to this browser.')};document.querySelector('#reset').onclick=()=>{if(confirm('Restart the adventure and erase this save?')){localStorage.removeItem('bermuda-save-v1');location.reload()}};
 
 // Original generative score: every note and effect is synthesized locally with Web Audio.
@@ -267,17 +325,20 @@ if(room==='dock'){rect(0,0,640,165,'#71818a');rect(0,165,640,150,'#476b76');for(
 if(room==='island'){rect(0,0,640,156,'#536b75');rect(0,155,640,155,'#547176');for(let i=0;i<14;i++){let x=i*55;rect(x,175+(i%3)*15,17,125,'#243f3d');rect(x-21,154+(i%3)*15,60,30,'#2e5348')}rect(0,299,640,61,'#b49a74');rect(350,137,214,155,'#4e585a');rect(364,150,185,126,'#273b43');rect(387,166,43,38,'#a1c4a0');rect(479,166,42,38,'#a1c4a0');rect(437,221,43,69,'#171f30');rect(447,43,8,105,'#b1b2a1');rect(422,56,55,7,'#b1b2a1');rect(247,237,85,63,'#3d4d4e');rect(268,247,33,23,'#9b8b65');rect(0,259,106,43,'#3c4753')}
 if(room==='sublevel'){for(let x=0;x<640;x+=60){rect(x,0,3,306,'#283745');rect(x,95,60,4,'#293948')}rect(0,304,640,56,'#2a303e');rect(9,115,77,190,'#293341');rect(26,136,40,151,'#71818a');rect(113,135,72,160,'#364c58');rect(124,155,48,58,'#6ca3a0');pixelText('VALE',128,186,'#c7e8d1',13);rect(221,173,92,74,'#665c54');rect(244,181,42,19,'#b7a481');rect(347,154,103,147,'#414b53');for(let y=169;y<290;y+=28)rect(358,y,80,5,'#8e8674');rect(509,115,108,186,'#253441');rect(529,137,69,137,'#506374');rect(548,184,27,9,state.flags.bulkhead?'#77c9a7':'#bd6460')}
 if(room==='observatory'){rect(0,0,640,300,'#152644');for(let i=0;i<42;i++){let x=(i*137)%640,y=(i*73)%170;rect(x,y,2+i%2,2+i%2,'#b6d2e0')}rect(0,304,640,56,'#343c53');rect(8,121,81,184,'#32384b');rect(25,142,45,144,'#68748a');rect(147,201,156,20,'#a5a9a0');rect(204,120,40,95,'#596b83');rect(181,108,102,25,'#b3b9ae');rect(353,96,98,120,'#a38c77');rect(364,110,76,86,'#2b3349');pixelText('XIII',378,155,'#e6c997',17);rect(470,189,151,117,'#445367');rect(484,202,121,61,'#22364a');pixelText(state.flags.restored?'RESTORED':state.flags.aligned?'READY':'AWAIT',495,239,'#9bdfcb',13);rect(248,40,146,86,'#3b5277')}
-if(room==='lab'){for(let x=0;x<640;x+=80){rect(x,0,3,300,'#193d46');rect(x,100,80,4,'#193d46')}rect(0,302,640,58,'#263b42');rect(343,126,160,129,'#1b2d38');rect(357,139,130,82,'#79b9a2');rect(363,145,118,69,'#1e4046');pixelText('K-13 / 196?',370,170,'#8bd6b6',12);rect(87,119,95,184,'#4e6870');rect(96,135,77,150,'#30434f');rect(229,115,86,133,'#a3b7ad');rect(239,126,66,111,'#375c65');rect(515,165,108,129,'#4c6870');rect(532,188,76,80,'#283944');rect(548,210,46,23,'#ba745f');rect(0,132,60,167,'#152832')}
+if(room==='lab'){for(let x=0;x<640;x+=80){rect(x,0,3,300,'#193d46');rect(x,100,80,4,'#193d46')}rect(0,302,640,58,'#263b42');rect(343,126,160,129,'#1b2d38');rect(357,139,130,82,'#79b9a2');rect(363,145,118,69,'#1e4046');pixelText(state.flags.code?'YEAR: 1963':'K-13 / 196?',370,170,'#8bd6b6',12);rect(87,119,95,184,'#4e6870');rect(96,135,77,150,'#30434f');rect(229,115,86,133,'#a3b7ad');rect(239,126,66,111,'#375c65');rect(515,165,108,129,'#4c6870');rect(532,188,76,80,'#283944');rect(548,210,46,23,state.flags.finished?'#8bd6b6':'#ba745f');rect(0,132,60,167,'#152832')}
 pixelText(rooms[room].name.toUpperCase(),15,24,'#f8e5bb',15);
 if(hoveredObject){
 const o=rooms[room].objects.find(entry=>entry[0]===hoveredObject);
 if(o){const [id,x,y,w,h]=o;const c='#ffe7a0';rect(x,y,Math.min(w,13),2,c);rect(x,y,2,Math.min(h,13),c);rect(x+w-13,y,13,2,c);rect(x+w-2,y,2,13,c);rect(x,y+h-2,13,2,c);rect(x,y+h-13,2,13,c);rect(x+w-13,y+h-2,13,2,c);rect(x+w-2,y+h-13,2,13,c);}
 }
-if(room==='office'){rect(459,172,34,2,Math.floor(tick*2)%2?'#e4d8a6':'#776e62');rect(92,144,6,3,'#e0cba3')}
+if(room==='office'){rect(459,172,34,2,state.flags.frequency?'#8fc9aa':Math.floor(tick*2)%2?'#e4d8a6':'#776e62');if(state.flags.frequency)pixelText('1963',463,187,'#263b42',10);rect(92,144,6,3,'#e0cba3')}
 if(room==='dock'){for(let i=0;i<6;i++)rect((i*119+Math.floor(tick*17))%640,319+i%3*9,24,2,'#9b8a71')}
-if(room==='island'){const glow=0.5+0.5*Math.sin(tick*1.6);rect(389,168,39,34,glow>0.5?'#c5e0b0':'#799f8d');rect(481,168,38,34,glow>0.5?'#c5e0b0':'#799f8d')}
+if(room==='island'){const glow=0.5+0.5*Math.sin(tick*1.6);rect(389,168,39,34,state.flags.power?(glow>0.5?'#c5e0b0':'#799f8d'):'#40595d');rect(481,168,38,34,state.flags.power?(glow>0.5?'#c5e0b0':'#799f8d'):'#40595d');rect(306,248,7,7,state.flags.power?'#91e0a6':'#bd6460')}
 if(room==='sublevel'){rect(129,161,39,2,Math.floor(tick*2)%3===0?'#d8f6df':'#6ca3a0')}
-if(room==='observatory'){rect(250,44,2,2,'#f3d9a3')}
+if(room==='observatory'){
+rect(250,44,2,2,'#f3d9a3');
+if(state.flags.aligned){const star=state.flags.restored?'#f7dda0':'#9bdfcb';for(const [x,y] of [[280,61],[286,67],[286,81],[308,61],[320,61],[324,69],[318,73],[324,78],[320,86],[309,86]])rect(x,y,3,3,star);rect(483,252,11,4,star)}
+}
 if(room==='lab'){const blink=Math.floor(tick*1.5)%2;rect(375,187,blink?87:49,3,'#8bd6b6');if(Math.floor(tick*2)%17===0)rect(0,0,640,360,'#a4e8d322')}
 requestAnimationFrame(draw)}
 function person(x,y,c,t=0){
@@ -291,18 +352,18 @@ rect(x-14,y+3,11,35,'#282b3c');rect(x+5,y+3,11,35,'#282b3c');
 rect(x-15,y+35,13,4,'#151c2a');rect(x+5,y+35,13,4,'#151c2a');
 }
 function hit(e){let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*640/r.width,y=(e.clientY-r.top)*360/r.height;return rooms[state.room].objects.slice().reverse().find(o=>x>=o[1]&&x<=o[1]+o[3]&&y>=o[2]&&y<=o[2]+o[4])?.[0]}
-canvas.addEventListener('mousemove',e=>{let id=hit(e);hoveredObject=id||null;caption.textContent=id?(state.selected?'Use '+state.selected+' with ':'')+id.replace(/([A-Z])/g,' $1'):'Explore '+rooms[state.room].name});canvas.addEventListener('mouseleave',()=>{hoveredObject=null;caption.textContent='Explore '+rooms[state.room].name});
-canvas.addEventListener('click',e=>{let id=hit(e);if(id)act(id)});window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target?.tagName==='INPUT'||e.target?.tagName==='TEXTAREA')return;if(e.key.toLowerCase()==='l')mode('look');if(e.key.toLowerCase()==='u')mode('use');if(e.key.toLowerCase()==='h')hint();if(e.key.toLowerCase()==='m')toggleAudio();if(e.key.toLowerCase()==='j')toggleJournal();if(e.key.toLowerCase()==='t')toggleHistory()});
+canvas.addEventListener('mousemove',e=>{let id=hit(e);hoveredObject=id||null;caption.textContent=id?(state.mode==='look'?'Look at ':state.mode==='combine'?'Scene: ':state.selected?'Use '+state.selected+' with ':'')+id.replace(/([A-Z])/g,' $1'):'Explore '+rooms[state.room].name});canvas.addEventListener('mouseleave',()=>{hoveredObject=null;caption.textContent='Explore '+rooms[state.room].name});
+canvas.addEventListener('click',e=>{let id=hit(e);if(id)act(id)});window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target?.tagName==='INPUT'||e.target?.tagName==='TEXTAREA')return;if(e.key.toLowerCase()==='l')mode('look');if(e.key.toLowerCase()==='c')mode('combine');if(e.key.toLowerCase()==='u')mode('use');if(e.key.toLowerCase()==='h')hint();if(e.key.toLowerCase()==='m')toggleAudio();if(e.key.toLowerCase()==='j')toggleJournal();if(e.key.toLowerCase()==='t')toggleHistory()});
 try{
 const previous=JSON.parse(localStorage.getItem('bermuda-save-v1'));
-if(previous&&rooms[previous.room]&&Array.isArray(previous.items)&&previous.flags&&typeof previous.flags==='object'){
-const safeItems=previous.items.filter(i=>typeof i==='string'&&i.length<100).slice(0,40);
+if(previous&&Object.hasOwn(rooms,previous.room)&&Array.isArray(previous.items)&&previous.flags&&typeof previous.flags==='object'){
+const safeItems=previous.items.filter((i,index,all)=>typeof i==='string'&&Object.hasOwn(itemDescriptions,i)&&all.indexOf(i)===index);
 const safeFlags=Object.fromEntries(Object.entries(previous.flags).filter(([k,v])=>typeof k==='string'&&k.length<80&&typeof v==='boolean'));
-state={...state,room:previous.room,mode:previous.mode==='look'?'look':'use',selected:safeItems.includes(previous.selected)?previous.selected:null,items:safeItems,flags:safeFlags,lines:Number.isSafeInteger(previous.lines)?Math.max(0,previous.lines):0,
-history:Array.isArray(previous.history)?previous.history.filter(entry=>entry&&rooms[entry.room]&&typeof entry.text==='string'&&entry.text.length<=1500).slice(-40).map(entry=>({room:entry.room,text:entry.text})):[]
+state={...state,room:previous.room,mode:['look','use','combine'].includes(previous.mode)?previous.mode:'use',selected:previous.mode!=='look'&&safeItems.includes(previous.selected)?previous.selected:null,items:safeItems,flags:safeFlags,lines:Number.isSafeInteger(previous.lines)?Math.max(0,previous.lines):0,
+history:Array.isArray(previous.history)?previous.history.filter(entry=>entry&&Object.hasOwn(rooms,entry.room)&&typeof entry.text==='string'&&entry.text.length<=1500).slice(-40).map(entry=>({room:entry.room,text:entry.text})):[]
 };
 }
 }catch(e){}
-renderInventory();renderHotspots();say(state.lines?'Welcome back. The Triangle remembers you.':'Your dissertation advisor has vanished. His last email reads: “Please find the missing year. Also, bring biscuits.” Talk to the professor and investigate the archive.');draw();
+renderMode();renderInventory();renderHotspots();say(state.lines?'Welcome back. The Triangle remembers you.':'Your dissertation advisor has vanished. His last email reads: “Please find the missing year. Also, bring biscuits.” Talk to the professor and investigate the archive.');draw();
 })();
 </script></body></html>

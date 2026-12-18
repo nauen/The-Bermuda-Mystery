@@ -45,6 +45,18 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Attempt incorrect item/object combinations; no puzzle progress should occur.
 - [ ] Verify hints point toward the next valid puzzle action.
 
+## Inventory examination and combination
+- [ ] Use Look (L), select each inventory item and verify its description and that no scene-use selection remains.
+- [ ] Switch to Combine (C); verify the selected mode and first selected item are announced through pressed states.
+- [ ] Attempt an invalid combination; verify no item is lost or added.
+- [ ] Combine the expedition notice and radio transcript in either order; verify one Passenger manifest is produced, original items remain and repeating the recipe creates no duplicate.
+- [ ] Show the Passenger manifest to Marrow in Use / Talk mode; verify the optional testimony and two optional journal notes.
+- [ ] Check that the critical path can be completed without the manifest or testimony.
+- [ ] Select an inventory item in Combine mode and click a scene object; verify the scene interaction is blocked with an explanation.
+- [ ] Reload in Combine mode after selecting an item; verify the mode and selection persist.
+- [ ] With keyboard-only controls, verify that inventory and scene object focus remains usable after button lists are rebuilt.
+- [ ] Check that radio, generator, terminal and observatory visuals update with puzzle progress.
+
 ## Chapter Two — The Unwritten Floor
 - [ ] Complete Chapter One and click the machine again; verify the lift opens to the unwritten floor.
 - [ ] Talk to Dr. Vale and verify four dialogue choices with distinct responses.
@@ -52,8 +64,12 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Attempt the bulkhead before decoding the research log; verify access is denied.
 - [ ] Use the research log on the specimen cabinet, then the cylinder on the bulkhead.
 - [ ] Enter the observatory and try the console before aligning the telescope; verify access is denied.
-- [ ] Use the cylinder on the telescope, then the compass on the console.
-- [ ] Verify END OF CHAPTER TWO, the restored flag, and 18/18 evidence entries.
+- [ ] Try the unmodified cylinder on the telescope; verify it requires calibration and the console remains locked.
+- [ ] Combine Radio transcript + Research log to create Chronology notes.
+- [ ] Combine Chronology notes + Memory cylinder to create Tuned cylinder; verify the original cylinder remains available.
+- [ ] In Use / Talk mode use the tuned cylinder on the telescope, then the compass on the console.
+- [ ] Load a save from before the combination feature, both before and after telescope alignment; verify both can reach or retain the ending.
+- [ ] Verify END OF CHAPTER TWO, the restored flag, and 18/18 evidence entries (assuming the Vale conversation was visited); optional notes are counted separately.
 - [ ] Save and reload in each new room; verify access gates remain correct.
 - [ ] Return to the lab and revisit the unwritten floor; verify no inventory soft locks.
 
@@ -97,4 +113,5 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Scene hotspots have equivalent keyboard-focusable scene-object buttons; verify each one is operable using Tab and Enter.
 
 ## Known scope limits
-The current browser prototype is not an Adventure Game Studio project, does not yet have authored sprite sheets, full animations, recorded soundtrack files, additional chapters, or automated regression tests.
+The current browser prototype is not an Adventure Game Studio project, does not yet have authored sprite sheets, full animations, recorded soundtrack files, additional chapters, or automated real-browser regression tests. The Node.js interaction simulation is available.
+

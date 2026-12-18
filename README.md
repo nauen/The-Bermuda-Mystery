@@ -6,7 +6,7 @@ An original point-and-click mystery adventure about a student, a missing researc
 
 Open `index.html` in a modern browser. No build process or external dependencies.
 
-Click scene objects to interact, or use the keyboard-focusable **Scene objects** buttons below the inventory. Choose **Look** to inspect objects, **Use / Talk** to interact, or select an inventory item and click a target. Press **H** for contextual hints. Press **T** or click **Dialogue history** to review the last 40 interactions, including their locations. The transcript persists in the local save. Press **J** or click **Journal** to view the evidence you have uncovered; it updates automatically and does not reveal future clues. Press **M** or click **♫ Sound** to toggle the original synthesized soundtrack and effects. Sound starts only after user interaction, in accordance with browser autoplay restrictions. Animated character sprites blink and breathe, while hoverable scene hotspots show pixel-corner highlights. **Reduce motion** freezes ambient animation and is saved independently from game progress. Progress saves locally in the browser. Previously saved games remain readable; malformed inventory entries and flags are filtered when loading.
+Click scene objects to interact, or use the keyboard-focusable **Scene objects** buttons below the inventory. Choose **Look** (L) to inspect inventory or scene objects, **Use / Talk** (U) to select an inventory item and click a scene target, or **Combine** (C) to select two inventory items. The order of ingredients does not matter; original items are retained even on success. A successful combination adds a new item. Switch back to Use / Talk before interacting with the scene. Press **H** for contextual hints. Press **T** or click **Dialogue history** to review the last 40 interactions, including their locations. The transcript persists in the local save. Press **J** or click **Journal** to view the evidence you have uncovered; it updates automatically and does not reveal future clues. Press **M** or click **♫ Sound** to toggle the original synthesized soundtrack and effects. Sound starts only after user interaction, in accordance with browser autoplay restrictions. Animated character sprites blink and breathe, while hoverable scene hotspots show pixel-corner highlights. **Reduce motion** freezes ambient animation and is saved independently from game progress. Progress saves locally in the browser. Previously saved games remain readable, including saves made before the new observatory puzzle. Existing completed telescope alignment is preserved. Unrecognized or duplicate inventory entries, malformed flags, and invalid room names are filtered when loading.
 
 ## Chapter One — The Missing Footnote
 
@@ -24,8 +24,16 @@ After completing Chapter One, interact with the chronological machine again to d
 2. Talk to Dr. Vale and take the **Memory cylinder** from the recorder.
 3. Use the **Research log** on the specimen cabinet.
 4. Use the **Memory cylinder** on the bulkhead, then enter the observatory.
-5. Use the **Memory cylinder** on the telescope.
-6. Use the **Brass compass** on the console to restore the missing day.
+5. Enter **Combine** mode and combine the **Radio transcript** with the **Research log** to create **Chronology notes**.
+6. Combine the **Chronology notes** with the **Memory cylinder** to create a **Tuned cylinder**.
+7. Switch back to **Use / Talk** and use the Tuned cylinder on the telescope.
+8. Use the **Brass compass** on the console to restore the missing day.
+
+The original cylinder is retained for the bulkhead lock. Failed combinations never consume items, and already aligned telescopes from older saves do not require redoing the puzzle.
+
+### Optional investigation (spoilers)
+
+Combine the Expedition notice with the Radio transcript to reconstruct the Passenger manifest, then show it to Captain Marrow. This reveals two optional journal discoveries, independent of the 18 core evidence entries and not required for either chapter ending. The ferry remains accessible for backtracking.
 
 ## Repository development rules
 
@@ -53,8 +61,9 @@ Each of the six rooms has a distinct minor/ambiguous motif, synthesized using os
 
 ## QA
 
-See [TEST_PLAN.md](TEST_PLAN.md) for a manual regression checklist. The dependency-free Node.js CI harness simulates the complete critical path through both chapters, including puzzle gates, conversations, the journal, and save state. It is not a real browser: visual, audio, mobile, and cross-browser manual playtesting remain outstanding.
+See [TEST_PLAN.md](TEST_PLAN.md) for a manual regression checklist. The dependency-free Node.js CI harness simulates the complete critical path through both chapters, including puzzle gates, conversations, inventory examination, valid and invalid combinations, optional discoveries, journal entries, reloads, legacy saves and corrupted save data. It is not a real browser: visual, audio, mobile, and cross-browser manual playtesting remain outstanding.
 
 ## License
 
 No license has been selected yet. All code in this initial prototype was created for this repository.
+
