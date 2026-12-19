@@ -12,7 +12,7 @@ Click scene objects to interact, or use the keyboard-focusable **Scene objects**
 
 Explore a university archive, convince a skeptical ferry captain, travel to an uncharted island, and discover the truth behind Research Station K-13.
 
-The prototype includes six interconnected locations, inventory combinations, optional four-choice conversations with Professor Quibble and Captain Marrow, hints, a chapter-ending puzzle, original procedural pixel graphics, and local saves. It does **not** yet include a complete game, bespoke hand-painted assets, character animation sets, voice acting, or recorded/produced audio assets. It now includes an original, adaptive six-location Web Audio score and synthesized interaction effects.
+The prototype now includes eight interconnected locations, inventory combinations, optional four-choice conversations with Professor Quibble and Captain Marrow, hints, a chapter-ending puzzle, original procedural pixel graphics, and local saves. It does **not** yet include a complete game, bespoke hand-painted assets, character animation sets, voice acting, or recorded/produced audio assets. It now includes an original, adaptive eight-location Web Audio score and synthesized interaction effects.
 
 ## Chapter Two — The Unwritten Floor
 
@@ -33,7 +33,23 @@ The original cylinder is retained for the bulkhead lock. Failed combinations nev
 
 ### Optional investigation (spoilers)
 
-Combine the Expedition notice with the Radio transcript to reconstruct the Passenger manifest, then show it to Captain Marrow. This reveals two optional journal discoveries, independent of the 18 core evidence entries and not required for either chapter ending. The ferry remains accessible for backtracking.
+Combine the Expedition notice with the Radio transcript to reconstruct the Passenger manifest, then show it to Captain Marrow. This reveals two optional journal discoveries, independent of the 26 core evidence entries and not required for any chapter ending. The ferry remains accessible for backtracking.
+
+## Chapter Three — The Ship That Never Left
+
+After restoring the missing day, the observatory clock opens into a quay suspended between days. Meet engineer Mira Saye and board the research vessel *The Interval*. Restore the original launch record, translate a rescue signal, and broadcast it from the wheelhouse. Two original pixel-art rooms, two synthesized location themes, four new inventory items, eight journal entries, and a three-step signal puzzle are included. Everything can be completed without timed inputs or audio.
+
+### Chapter Three walkthrough (spoilers)
+
+1. Complete Chapter Two, then interact with the thirteen-hour clock to enter the Quay Between Days.
+2. Take the **Launch ledger** and **Blank punch card** from the ledger table and signal locker.
+3. In Combine mode, combine the Launch ledger with the **Research log** to create the **Corrected manifest**.
+4. Switch to Use / Talk and show the corrected manifest to Mira. Board the ship via the gangway.
+5. Read the signal manual and inspect the corrected manifest in Look mode. The former translates the lamp colors, the latter gives the required order.
+6. In Use / Talk mode, use the blank punch card on the signal panel. Enter **Short pulse → Silence → Long pulse**. A correct sequence produces the **Rescue card**.
+7. Use the Rescue card on the transmitter to complete Chapter Three.
+
+An incorrect sequence resets the panel without losing the blank card. Reset and Cancel are available throughout; reloading during an unfinished attempt resets it, while the verified card and all completed progress persist. You can return through the quay’s clock gate to earlier locations at any time. Older Chapter Two saves can continue directly, even if they predate the tuned-cylinder and optional-manifest puzzles.
 
 ## Repository development rules
 
@@ -57,13 +73,14 @@ The eventual production target is a full narrative adventure with authored pixel
 
 ## Audio implementation
 
-Each of the six rooms has a distinct minor/ambiguous motif, synthesized using oscillators, low-pass filters, and amplitude envelopes. The soundtrack changes with the current room and requires no audio downloads. Audio is off by default, can be toggled with **M**, and is not included in the saved game state. The browser's audio engine must support Web Audio.
+Each of the eight rooms has a distinct minor/ambiguous motif, synthesized using oscillators, low-pass filters, and amplitude envelopes. The soundtrack changes with the current room and requires no audio downloads. Audio is off by default, can be toggled with **M**, and is not included in the saved game state. The browser's audio engine must support Web Audio.
 
 ## QA
 
-See [TEST_PLAN.md](TEST_PLAN.md) for a manual regression checklist. The dependency-free Node.js CI harness simulates the complete critical path through both chapters, including puzzle gates, conversations, inventory examination, valid and invalid combinations, optional discoveries, journal entries, reloads, legacy saves and corrupted save data. It is not a real browser: visual, audio, mobile, and cross-browser manual playtesting remain outstanding.
+See [TEST_PLAN.md](TEST_PLAN.md) for a manual regression checklist. The dependency-free Node.js CI harness simulates the complete critical path through all three chapters, including puzzle gates, conversations, inventory examination, valid and invalid combinations, optional discoveries, signal order, reset/cancel, keyboard focus, journal entries, render callbacks, backtracking, reloads, legacy saves and corrupted save data. It is not a real browser: visual, audio, mobile, and cross-browser manual playtesting remain outstanding.
 
 ## License
 
 No license has been selected yet. All code in this initial prototype was created for this repository.
+
 

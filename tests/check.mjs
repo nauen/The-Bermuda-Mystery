@@ -11,10 +11,10 @@ new Script(script, { filename: 'index.html' });
 for (const id of ['scene', 'caption', 'dialogue', 'actions', 'inventory', 'hotspots', 'journal', 'journalPanel', 'journalEntries', 'history', 'historyPanel', 'historyEntries', 'chapterTitle', 'choices', 'combine', 'motion', 'audio', 'save', 'reset', 'hint']) {
   assert.match(html, new RegExp('id="'+id+'"'), 'Missing UI element: '+id);
 }
-for (const room of ['office', 'dock', 'island', 'lab', 'sublevel', 'observatory']) {
+for (const room of ['office', 'dock', 'island', 'lab', 'sublevel', 'observatory', 'quay', 'wheelhouse']) {
   assert.match(script, new RegExp('\\b'+room+':\\{'), 'Missing scene: '+room);
 }
-for (const object of ['professor', 'drawer', 'radio', 'captain', 'boat', 'generator', 'station', 'locker', 'terminal', 'machine', 'scientist', 'recorder', 'cabinet', 'bulkhead', 'telescope', 'console']) {
+for (const object of ['professor', 'drawer', 'radio', 'captain', 'boat', 'generator', 'station', 'locker', 'terminal', 'machine', 'scientist', 'recorder', 'cabinet', 'bulkhead', 'telescope', 'console', 'clockGate', 'engineer', 'launchLedger', 'signalLocker', 'gangway', 'quayDoor', 'signalManual', 'signalPanel', 'transmitter']) {
   assert.ok(script.includes("case '"+object+"'"), 'Missing interaction: '+object);
 }
 assert.match(script, /function renderHotspots\(/, 'Keyboard scene controls required');
@@ -35,15 +35,17 @@ assert.match(plan, /Puzzle completion/, 'Regression plan must cover puzzles');
 console.log('PASS: game script syntax, scenes, interactions, accessibility, saves, audio, and documentation');
 
  
-// Dependency-free headless simulation of the complete Chapter One critical path.
+// Dependency-free headless simulation of all chapter paths and render callbacks.
 const elements = new Map();
+let frameCallback,drawnText=[];
+function frame(time=1000){drawnText=[];assert.ok(frameCallback,'Animation callback must be scheduled');frameCallback(time);return drawnText;}
 function element(id) {
   if (!elements.has(id)) elements.set(id, {
     id, textContent: '', children: [], hidden: true,
     attributes: {}, setAttribute(name, value) { this.attributes[name] = value; }, addEventListener(type, handler) { this['on'+type] = handler; },
     replaceChildren(...children) { this.children = children; },
     append(...children) { this.children.push(...children); },
-    getContext() { return { fillRect() {}, fillText() {}, set fillStyle(value) {}, set font(value) {} }; },
+    getContext() { return { fillRect(x,y,w,h) { assert.ok([x,y,w,h].every(Number.isFinite),'Finite drawing coordinates required'); }, fillText(value) { drawnText.push(value); }, set fillStyle(value) {}, set font(value) {} }; },
     getBoundingClientRect() { return { left: 0, top: 0, width: 640, height: 360 }; }
   });
   return elements.get(id);
@@ -65,7 +67,7 @@ function boot() {
   elements.clear();
   document.activeElement=null;
   new Function('document', 'window', 'localStorage', 'requestAnimationFrame', 'confirm', 'location', script)(
-    document, window, localStorage, () => {}, () => true, { reload() {} }
+    document, window, localStorage, callback => {frameCallback=callback}, () => true, { reload() {} }
   );
 }
 const save = () => JSON.parse(stored['bermuda-save-v1']);
@@ -76,6 +78,7 @@ function click(name) {
   assert.ok(button, 'Missing scene hotspot: '+name);
   button.focus();
   button.onclick();
+  frame();
 }
 function select(name) {
   const button = element('#inventory').children.find(child => child.textContent === name);
@@ -143,7 +146,7 @@ select('Research log'); click('machine');
 const completed = JSON.parse(stored['bermuda-save-v1']);
 assert.equal(completed.flags.finished, true, 'Chapter One must be solvable');
 assert.equal(completed.room, 'lab');
-assert.match(element('#journal').textContent, /11\/18/, 'Chapter One journal entries must unlock');
+assert.match(element('#journal').textContent, /11\/26/, 'Chapter One journal entries must unlock');
 assert.match(element('#dialogue').textContent, /END OF CHAPTER ONE/);
 click('machine');
 assert.equal(JSON.parse(stored['bermuda-save-v1']).room, 'sublevel', 'Chapter Two lift must open');
@@ -162,6 +165,8 @@ select('Memory cylinder');click('telescope');
 assert.equal(save().flags.aligned,undefined,'Uncalibrated recording must not align telescope');
 select('Brass compass');click('console');
 assert.equal(save().flags.restored,undefined,'Console must require alignment');
+click('clock');
+assert.equal(save().room,'observatory','Chapter Three must remain locked before restoration');
 element('#hint').onclick();
 assert.match(element('#dialogue').textContent,/radio transcript and research log/);
 press('c');
@@ -179,7 +184,7 @@ select('Tuned cylinder');click('telescope');
 select('Brass compass');click('console');
 const chapterTwo = JSON.parse(stored['bermuda-save-v1']);
 assert.equal(chapterTwo.flags.restored,true,'Chapter Two must be solvable');
-assert.match(element('#journal').textContent,/18\/18/);
+assert.match(element('#journal').textContent,/18\/26/);
 assert.match(element('#dialogue').textContent,/END OF CHAPTER TWO/);
 element('#history').onclick();
 assert.equal(element('#historyPanel').hidden,false,'Transcript should open');
@@ -187,8 +192,76 @@ assert.ok(element('#historyEntries').children.length>=20,'Transcript should incl
 assert.ok(chapterTwo.history.length<=40,'Transcript history must be bounded');
 assert.match(chapterTwo.history.at(-1).text,/END OF CHAPTER TWO/,'Ending should appear in transcript');
 console.log('PASS: Chapter Two dialogue, gating, telescope and chronology restoration');
-console.log('PASS: end-to-end puzzle simulation, gating, saves, and complete evidence journal');
+console.log('PASS: Chapters One and Two puzzle simulation and evidence journal');
 
+
+// Chapter Three: new puzzles, failed and canceled signal attempts, reloads and navigation.
+function choose(label){
+  const button=element('#choices').children.find(child=>child.textContent===label);
+  assert.ok(button,'Missing dialogue or signal choice: '+label);
+  button.focus();button.onclick();frame();
+}
+click('clock');
+assert.equal(save().room,'quay');
+assert.match(element('#chapterTitle').textContent,/Chapter Three/);
+assert.ok(frame().includes('THE QUAY BETWEEN DAYS'));
+click('gangway');
+assert.equal(save().room,'quay','Mira must authorize boarding');
+click('engineer');
+assert.equal(element('#choices').children.length,4);
+choose('What happened to the crew?');
+assert.match(element('#dialogue').textContent,/transmitter/);
+click('launch Ledger');click('signal Locker');
+press('c');select('Research log');select('Launch ledger');
+assert.ok(save().items.includes('Corrected manifest'));
+press('l');select('Corrected manifest');
+assert.match(element('#dialogue').textContent,/AMBER, DARK, BLUE/);
+press('u');select('Corrected manifest');click('engineer');
+assert.equal(save().flags.mira,true);
+click('gangway');
+assert.equal(save().room,'wheelhouse');
+assert.ok(frame().includes('PUNCH CARD'));
+click('transmitter');
+assert.equal(save().flags.rescued,undefined);
+click('signal Manual');
+assert.match(element('#dialogue').textContent,/AMBER = short pulse.*DARK = silence.*BLUE = long pulse/);
+select('Blank punch card');click('signal Panel');
+assert.equal(document.activeElement.textContent,'Short pulse','Signal choices receive keyboard focus');
+choose('Long pulse');choose('Short pulse');choose('Silence');
+assert.match(element('#dialogue').textContent,/rejected/);
+assert.ok(save().items.includes('Blank punch card'));
+assert.ok(!save().items.includes('Rescue card'));
+choose('Short pulse');choose('Reset sequence');
+assert.match(element('#dialogue').textContent,/0\/3 entered/);
+choose('Short pulse');choose('Cancel');
+assert.equal(element('#choices').children.length,0);
+assert.equal(document.activeElement.textContent,'signal Panel');
+select('Blank punch card');click('signal Panel');choose('Short pulse');
+boot();
+assert.equal(save().room,'wheelhouse');
+assert.equal(element('#choices').children.length,0,'Partial signal attempt is reset on reload');
+select('Blank punch card');click('signal Panel');
+choose('Short pulse');choose('Silence');choose('Long pulse');
+assert.ok(save().items.includes('Rescue card'));
+assert.ok(save().items.includes('Blank punch card'));
+assert.ok(frame().includes('VERIFIED'));
+boot();
+assert.ok(save().items.includes('Rescue card'),'Verified card persists on reload');
+select('Rescue card');click('transmitter');
+assert.equal(save().flags.rescued,true);
+assert.match(element('#dialogue').textContent,/END OF CHAPTER THREE/);
+assert.match(element('#journal').textContent,/26\/26/);
+assert.ok(frame().includes('BEACON'));
+const chapterThree=save();
+click('quay Door');click('clock Gate');
+assert.equal(save().room,'observatory');
+click('clock');click('gangway');
+assert.equal(save().flags.rescued,true,'Chapter Three completion survives backtracking');
+assert.match(element('#chapterTitle').textContent,/Chapter Three/);
+stored['bermuda-save-v1']=JSON.stringify(chapterThree);boot();
+assert.equal(save().flags.rescued,true);
+assert.equal(save().room,'wheelhouse');
+console.log('PASS: Chapter Three entry, gated boarding, signal retries, focus, cancellation, reloads, rescue, rendering and backtracking');
 
 // Reload a completed pre-combination save without modifying its ending.
 const legacy={...chapterTwo,mode:'use',selected:null,items:chapterTwo.items.filter(i=>!['Chronology notes','Tuned cylinder','Passenger manifest'].includes(i)),history:chapterTwo.history.slice(-10)};
@@ -199,6 +272,15 @@ assert.equal(save().flags.restored,true);
 assert.equal(save().room,'observatory');
 click('console');
 assert.match(element('#dialogue').textContent,/THE FIRST DAY IS HOME/);
+click('clock');
+assert.equal(save().room,'quay','A completed Chapter Two legacy save opens Chapter Three');
+assert.ok(!save().items.includes('Tuned cylinder'));
+click('launch Ledger');click('signal Locker');
+press('c');select('Launch ledger');select('Research log');
+press('u');select('Corrected manifest');click('engineer');click('gangway');
+click('signal Manual');select('Blank punch card');click('signal Panel');
+choose('Short pulse');choose('Silence');choose('Long pulse');select('Rescue card');click('transmitter');
+assert.equal(save().flags.rescued,true,'Legacy saves must complete Chapter Three, without the tuned cylinder or optional manifest');
 // A legacy save immediately before telescope alignment must also remain playable.
 const unaligned={...legacy,flags:{...legacy.flags}};
 delete unaligned.flags.aligned;
@@ -222,7 +304,7 @@ assert.ok(save().history.every(entry=>entry.room!=='constructor'));
 assert.ok(save().history.some(entry=>entry.text==='valid entry'));
 console.log('PASS: inventory examination, commutative combinations, optional clue, reload, legacy save compatibility and corrupt save rejection');
 
-// Complete both chapters without optional discoveries, using the canvas for the
+// Complete all chapters without optional discoveries, using the canvas for the
 // office drawer to also exercise coordinate hit testing.
 delete stored['bermuda-save-v1'];
 boot();
@@ -240,5 +322,14 @@ press('c');select('Radio transcript');select('Research log');select('Chronology 
 press('u');select('Tuned cylinder');click('telescope');select('Brass compass');click('console');
 assert.equal(save().flags.restored,true);
 assert.equal(save().flags.witness,undefined);
-assert.equal(element('#journal').textContent,'Journal (J) · 18/18');
-console.log('PASS: independent critical path without optional discoveries; canvas hit testing and focus restoration');
+assert.equal(element('#journal').textContent,'Journal (J) · 18/26');
+click('clock');click('launch Ledger');click('signal Locker');
+press('c');select('Launch ledger');select('Research log');press('u');
+select('Corrected manifest');click('engineer');click('gangway');click('signal Manual');
+select('Blank punch card');click('signal Panel');choose('Short pulse');choose('Silence');choose('Long pulse');
+select('Rescue card');click('transmitter');
+assert.equal(save().flags.rescued,true);
+assert.equal(save().flags.witness,undefined);
+assert.equal(element('#journal').textContent,'Journal (J) · 26/26');
+console.log('PASS: independent three-chapter critical path without optional discoveries; canvas hit testing and focus restoration');
+

@@ -69,9 +69,24 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Combine Chronology notes + Memory cylinder to create Tuned cylinder; verify the original cylinder remains available.
 - [ ] In Use / Talk mode use the tuned cylinder on the telescope, then the compass on the console.
 - [ ] Load a save from before the combination feature, both before and after telescope alignment; verify both can reach or retain the ending.
-- [ ] Verify END OF CHAPTER TWO, the restored flag, and 18/18 evidence entries (assuming the Vale conversation was visited); optional notes are counted separately.
+- [ ] Verify END OF CHAPTER TWO, the restored flag, and 18/26 evidence entries (assuming the Vale conversation was visited); optional notes are counted separately.
 - [ ] Save and reload in each new room; verify access gates remain correct.
 - [ ] Return to the lab and revisit the unwritten floor; verify no inventory soft locks.
+
+## Chapter Three — The Ship That Never Left
+- [ ] Attempt the observatory clock before restoring the missing day; verify Chapter Three remains locked.
+- [ ] After restoration, interact with the clock and verify the Chapter Three title, quay artwork and music.
+- [ ] Verify the gangway is locked until Mira accepts the corrected manifest.
+- [ ] Speak with Mira and verify four dialogue choices with distinct responses.
+- [ ] Collect the launch ledger and blank punch card; combine launch ledger and research log in either order; inspect the corrected manifest.
+- [ ] Show the manifest to Mira and board the ship. Verify the wheelhouse artwork, music and accessible scene objects.
+- [ ] Read the signal manual and use the blank card on the panel; check that keyboard focus moves to the signal options.
+- [ ] Enter an incorrect sequence, reset midway, and cancel; verify the blank card remains and the transmitter stays locked.
+- [ ] Reload in the middle of a signal attempt; verify the unfinished sequence resets safely.
+- [ ] Enter short pulse, silence, long pulse; verify the rescue card appears, the panel reads VERIFIED, and the card persists after reload.
+- [ ] Use the rescue card on the transmitter; verify END OF CHAPTER THREE, the beacon indicator, Mira’s shadow, and 26/26 core journal clues (with Vale conversation and signal manual visited).
+- [ ] Revisit the quay, observatory, and wheelhouse after completion; verify all access gates remain open and completion persists.
+- [ ] Load a completed older Chapter Two save without chronology notes, tuned cylinder, or optional passenger manifest; verify it can finish Chapter Three.
 
 ## Dialogue transcript
 - [ ] Open Dialogue history with T and its button; verify the expanded state changes.
@@ -113,5 +128,6 @@ This checklist is a **test plan**, not a claim that the tests have been executed
 - [ ] Scene hotspots have equivalent keyboard-focusable scene-object buttons; verify each one is operable using Tab and Enter.
 
 ## Known scope limits
-The current browser prototype is not an Adventure Game Studio project, does not yet have authored sprite sheets, full animations, recorded soundtrack files, additional chapters, or automated real-browser regression tests. The Node.js interaction simulation is available.
+The current browser prototype is not an Adventure Game Studio project, does not yet have authored sprite sheets, full animations, recorded soundtrack files, chapters beyond Chapter Three, or automated real-browser regression tests. The Node.js interaction simulation is available.
+
 
